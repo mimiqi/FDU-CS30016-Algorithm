@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12695e">
+  <title>习题课 3 · 看见算法</title>
+  <style>
+@charset "UTF-8";
+:root{--ink:#183d39;--muted:#71847f;--green:#12695e;--green-light:#e0f0e9;--paper:#f5f6f1;--line:#dfe7df;--amber:#d48c28;--amber-light:#fff0d6;--blue:#587fa7;--blue-light:#e9f1fa;--red:#b4514b;--red-light:#fff0ec;--sidebar:228px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;line-height:1.65}button,input,select{font:inherit}button,select{cursor:pointer}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button{transition:background .15s,transform .15s}button:active{transform:translateY(1px)}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d8a847;outline-offset:3px}button:disabled{opacity:.35;cursor:not-allowed}a{color:var(--green);text-decoration:none}h1,h2,p{margin:0}h1{font-size:36px;letter-spacing:-1px;line-height:1.35}h2{font-size:21px;line-height:1.5}small{font-size:11px}code,.mono{font-family:Consolas,"SFMono-Regular",monospace}sub{font-size:.75em}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);padding:32px 21px 22px;background:#ecf0e8;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:700;letter-spacing:1px}.brand small{display:block;font-size:9px;letter-spacing:1.3px;color:var(--muted);font-weight:500}.brand-mark{display:grid;place-items:center;width:39px;height:43px;background:var(--green);color:white;border-radius:12px;font-family:Georgia,serif;font-size:29px;font-weight:400}.course-label{margin:42px 12px 17px;color:#6d8077;font-size:11px;letter-spacing:1px}.course-label span{float:right}nav{display:grid;gap:7px}.nav-item{display:flex;align-items:center;gap:12px;padding:13px 11px;border-radius:9px;color:#6b7d76;font-size:13px;transition:background .2s}.nav-item:hover{background:#e1e9df}.nav-item.active{background:var(--green);color:#fff;box-shadow:0 5px 12px #12695e13}.nav-number{font-size:11px;opacity:.65;font-family:Consolas,monospace}.nav-item small{display:block;font-size:10px;opacity:.7;margin-top:1px}.sidebar-note{margin-top:auto;padding:40px 11px 22px;font-size:12px;line-height:1.9;color:#75877c}.tiny-dot{display:block;height:7px;width:7px;border-radius:100%;background:var(--amber);margin-bottom:12px}.keyboard-note{margin-top:20px;font-size:11px;line-height:2.4}kbd{padding:2px 5px;border:1px solid #cbd6c8;background:#f6f8f2;border-radius:4px;font-size:10px}.source-link{font-size:11px;padding:12px 10px 0;border-top:1px solid #d6dfd2}main{margin-left:var(--sidebar);padding:0 44px;max-width:1800px}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}.topbar>div{display:flex;align-items:center;gap:23px}.slash{margin:0 13px;color:#bac5ba}.offline{display:flex;align-items:center;gap:6px}.offline i{width:5px;height:5px;border-radius:50%;background:var(--green)}.text-button{border:none;background:transparent;color:var(--green);padding:5px 0;font-size:12px;white-space:nowrap}.lesson-heading{padding:30px 0 24px}.eyebrow{color:var(--green);font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px}.lesson-heading p{color:var(--muted);margin-top:10px;font-size:14px;max-width:900px}.method-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:19px}.method-tab{border:1px solid var(--line);background:#fafbf7;color:#718079;border-radius:7px;padding:8px 15px;font-size:12px}.method-tab.active{background:var(--ink);border-color:var(--ink);color:white}.method-tab .tab-index{opacity:.55;margin-right:8px}.brief{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:23px;padding:19px 24px;background:#ebf0e6;border:1px solid #dde6d6;border-radius:11px;font-size:13px}.brief>div+div{border-left:1px solid #d4dfcf;padding-left:24px}.mini-label{color:#82917b;font-size:10px;letter-spacing:1.5px;margin-bottom:5px;font-weight:700}.brief strong{font-weight:650;color:var(--green)}.lab{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 6px 20px #223c2504;overflow:hidden}.lab-toolbar{display:flex;align-items:center;justify-content:space-between;padding:15px 21px;border-bottom:1px solid var(--line);gap:12px}.lab-label{font-size:12px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:8px}.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%}.data-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.data-controls label{font-size:10px;color:var(--muted)}select,input[type=text],input:not([type]){border:1px solid #dce4da;border-radius:6px;background:#f9fbf6;padding:5px 8px;color:var(--ink);font-size:11px}.data-controls input{width:180px}.small-button{background:#e8f1e7;border:1px solid #d7e4d3;padding:5px 10px;border-radius:6px;color:var(--green);font-size:11px}.input-error{padding:8px 22px;background:var(--red-light);color:var(--red);font-size:12px}.lab-body{display:grid;grid-template-columns:minmax(0,1fr) 285px;min-height:430px}.stage{min-width:0;position:relative;padding:24px;background-image:radial-gradient(#cbd8c440 .7px,transparent .7px);background-size:17px 17px;overflow:hidden;min-height:430px}.narrative{background:#fafbf7;padding:25px 23px;border-left:1px solid var(--line);display:flex;flex-direction:column}.step-kicker{font-family:Consolas,monospace;font-size:10px;letter-spacing:1.4px;color:var(--green);margin-bottom:12px}.narrative h2{margin-bottom:12px}.narrative>p{color:#718078;font-size:13px;line-height:1.9;min-height:65px}.formula{padding:15px 12px;margin:18px 0;background:white;border:1px solid var(--line);border-radius:8px;font-family:Consolas,"Microsoft YaHei",monospace;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.insight{font-size:12px;color:#7e8b75;border-left:2px solid #b5c5a7;padding-left:10px;margin-bottom:18px}.legend{margin-top:auto;display:flex;flex-wrap:wrap;gap:7px 13px;font-size:10px;color:var(--muted)}.legend>span{display:flex;align-items:center;gap:4px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:2px}.legend-dot.current{background:var(--amber)}.legend-dot.dependency{background:var(--blue)}.legend-dot.selected{background:var(--green)}.player{display:flex;gap:20px;align-items:center;border-top:1px solid var(--line);padding:15px 20px;background:#fdfefa}.player-buttons{display:flex;gap:7px;align-items:center}.icon-button{background:white;border:1px solid var(--line);border-radius:6px;height:32px;min-width:30px;font-size:21px;line-height:1;color:#69816f}.play-button{border:1px solid var(--green);background:var(--green);color:white;border-radius:6px;width:88px;height:33px;font-size:12px}.timeline{display:flex;align-items:center;gap:12px;flex:1;min-width:80px}input[type=range]{accent-color:var(--green);cursor:pointer;width:100%;height:4px}.timeline span{font-size:10px;color:var(--muted);font-family:Consolas,monospace;white-space:nowrap;min-width:42px}.speed{font-size:10px;color:var(--muted);white-space:nowrap}.speed select{border:none;background:transparent;color:var(--green);padding:0}.understanding{margin:28px 0 22px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;font-weight:650}.section-title small{color:#92a08b;font-weight:400}.takeaway-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.takeaway{padding:16px 17px;border:1px solid var(--line);border-radius:9px;background:#fafbf7}.takeaway .take-number{color:#a8b69c;font-family:Consolas,monospace;font-size:10px;margin-bottom:5px}.takeaway h3{font-size:13px;margin:0 0 6px}.takeaway p{font-size:12px;color:#7b8876;line-height:1.8}.reference-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px 20px;min-width:0}summary{font-size:13px;cursor:pointer;color:var(--green);font-weight:600}summary span{float:right;font-size:10px;font-weight:400;color:var(--muted)}details p,details li{font-size:12px;color:#6c7c71;line-height:1.9}details p{margin-top:13px}details ul{padding-left:18px;margin-bottom:13px}pre{font-size:11px;line-height:1.8;overflow:auto;padding:15px;background:#f4f7f0;border-radius:6px;color:#4b665b;max-height:530px}.quiz{border-top:1px solid var(--line);padding-top:12px;font-size:12px}.quiz p{margin:0 0 9px;font-weight:600;color:var(--ink)}.quiz-options{display:flex;gap:8px;flex-wrap:wrap}.quiz-options button{border:1px solid var(--line);background:#f7f9f3;color:var(--ink);padding:5px 12px;border-radius:6px;font-size:11px}.quiz-options button.correct{background:var(--green-light);border-color:var(--green)}.quiz-options button.incorrect{background:var(--red-light);border-color:var(--red)}.quiz-feedback{margin-top:9px;color:var(--green);font-size:12px}footer{display:flex;justify-content:space-between;padding:28px 0;font-size:10px;color:#94a18e}.stat-row{display:flex;gap:10px;margin-bottom:23px;flex-wrap:wrap}.stat{background:#f7f9f3;border:1px solid #e5ecdf;border-radius:7px;padding:9px 14px;flex:1;min-width:90px}.stat small{display:block;font-size:10px;color:#8a987f;letter-spacing:.4px}.stat strong{font-size:22px;font-weight:600;line-height:1.5;color:var(--green)}.stat.amber strong{color:var(--amber)}.stat.red strong{color:var(--red)}.visual-label{font-size:10px;color:#84927c;letter-spacing:.5px;display:flex;justify-content:space-between;margin-bottom:9px}.array{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:18px 0 12px}.array-unit{text-align:center;min-width:38px;flex:1;max-width:76px}.array-cell{padding:10px 4px;border:1px solid #dce6d6;border-radius:8px;background:#f8faf4;font-size:20px;position:relative;transition:background .3s,transform .3s,border-color .3s}.array-unit small{display:block;font-family:Consolas,monospace;font-size:10px;color:#98a38f;margin-top:4px}.array-cell.current,.dp-cell.current{background:var(--amber-light);border:2px solid var(--amber);color:#925b10;animation:cell-pop .35s ease}.array-cell.dep,.dp-cell.dep{background:var(--blue-light);border:2px solid var(--blue);color:#456b90}.array-cell.best,.dp-cell.best{background:var(--green-light);border:2px solid var(--green);color:var(--green)}.array-cell.blocked,.dp-cell.blocked{background:#f9ece9;color:#b07d74}.array-cell.muted{opacity:.38}.range-note{display:flex;justify-content:center;font-size:11px;color:var(--green);padding:6px;min-height:28px}.visual-svg{display:block;width:100%;height:auto;overflow:visible;max-height:310px}.visual-svg text{font-family:"Microsoft YaHei",system-ui,sans-serif}.svg-node{transition:fill .4s,stroke .4s}.svg-current{fill:var(--amber-light);stroke:var(--amber);stroke-width:2}.svg-dep{fill:var(--blue-light);stroke:var(--blue);stroke-width:2}.svg-best{fill:var(--green-light);stroke:var(--green);stroke-width:2}.svg-idle{fill:#f7faf3;stroke:#dce5d5;stroke-width:1.4}.svg-line{stroke:#cbd6c4;stroke-width:2;fill:none}.svg-line.active{stroke:var(--green);stroke-width:3;stroke-dasharray:7 5;animation:flow 1.1s linear infinite}.svg-label{fill:#7b8b70;font-size:12px}.svg-value{fill:var(--ink);font-size:17px;font-weight:600}.svg-caption{fill:#8c9a82;font-size:10px}.callout{background:#f1f6eb;border:1px solid #dee7d5;border-radius:7px;padding:10px 13px;margin-top:16px;color:#6e805f;font-size:12px}.callout.warning{background:#fff6e6;border-color:#ecd8b0;color:#9b753b}.callout.danger{background:var(--red-light);border-color:#e7c9c0;color:var(--red)}.table-scroll{overflow:auto;padding:3px 3px 10px;max-height:340px;scroll-behavior:smooth}.dp-table{border-collapse:separate;border-spacing:4px;margin:auto;table-layout:fixed;font-size:12px;text-align:center}.dp-table th{font-weight:500;color:#91a083;font-size:10px;min-width:31px;height:27px;white-space:nowrap}.dp-table th.row-head{min-width:73px;padding-right:8px;text-align:left;position:sticky;left:0;background:#fff;z-index:1}.dp-cell{height:32px;min-width:34px;border:1px solid #e2e9dc;border-radius:5px;background:#f5f8f0;color:#54704b;transition:background .3s,border-color .3s}.dp-cell.pending{background:#fbfcf8;color:#c5cfbc;border-style:dashed}.dp-cell.dim{opacity:.45}.dp-table.large .dp-cell{min-width:30px;height:29px;font-size:11px}.item-tray{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}.item-card{padding:7px 11px;background:#f6f9f1;border:1px solid #e1e9d7;border-radius:7px;font-size:11px;color:#728365;transition:all .3s}.item-card.active{background:var(--amber-light);border-color:var(--amber);color:#946723}.item-card strong{font-size:14px;margin-right:7px}.compare-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.choice-card{border:1px solid var(--line);border-radius:8px;padding:13px;background:white;text-align:center;font-size:11px;color:var(--muted)}.choice-card strong{display:block;font-size:24px;color:var(--ink);margin-top:5px}.choice-card.winner{border-color:var(--green);background:var(--green-light)}.choice-card.winner strong{color:var(--green)}.string-row{display:flex;gap:6px;justify-content:center;align-items:center;margin:12px 0}.char{display:grid;place-items:center;width:33px;height:37px;background:#f1f6eb;border:1px solid #dce6d4;border-radius:6px;font-family:Consolas,monospace;font-size:20px}.char.current{background:var(--amber-light);border-color:var(--amber)}.char.inserted{background:var(--green-light);border-color:var(--green);color:var(--green);animation:cell-pop .5s ease}.string-tag{font-size:10px;color:var(--muted);min-width:55px}.system-row{display:flex;gap:7px;align-items:center;margin:10px 0;padding:9px;background:#f5f8ef;border-radius:7px;min-height:45px}.system-label{font-size:10px;color:#8a987e;min-width:55px}.missile-chip{padding:4px 10px;background:#e1eee1;border:1px solid #cbdcc5;border-radius:5px;color:#47734b;font-family:Consolas,monospace;font-size:13px;animation:slide-in .35s}.system-row.active{outline:2px solid var(--amber);background:#fff9ed}.matrix-note{font-size:11px;color:#8d9a80;margin-top:8px}.concept-steps{display:flex;gap:5px;margin-bottom:24px}.concept-step{flex:1;height:4px;background:#e9eee2;border-radius:9px}.concept-step.done{background:var(--green)}.concept-caption{text-align:center;font-size:18px;margin:14px 0;color:var(--green);font-weight:600}.concept-sub{text-align:center;font-size:12px;color:#8b997d;max-width:520px;margin:0 auto 16px}.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:12px 0}.map-card{padding:13px;border:1px solid var(--line);background:#f8faf5;border-radius:8px;font-size:12px}.map-card strong{display:block;margin-bottom:3px;color:var(--green)}.map-card small{color:#89987b;font-size:11px}.bird-layout{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:13px}.bird-world{background:linear-gradient(#eef7f8,#f8fbef);border:1px solid #d9e5dd;border-radius:10px;overflow:hidden}.bird-svg{max-height:340px}.height-costs{display:flex;flex-direction:column;justify-content:center;gap:3px}.height-cost{display:flex;justify-content:space-between;padding:3px 7px;font-size:10px;background:#f2f6ec;border-radius:4px;color:#728763;transition:background .3s}.height-cost.current{background:var(--amber-light);color:#9b6a1a}.height-cost.unreachable{background:#f9f0ec;color:#ad8f80}.height-cost.new{background:var(--green-light);color:var(--green)}.bird-sprite{transition:transform .65s cubic-bezier(.2,.7,.2,1)}.bird-wing{transform-box:fill-box;transform-origin:80% 50%;animation:flap .65s ease-in-out infinite}.path-draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.2s ease forwards}.code-line{display:block;white-space:pre}.code-line.active{background:#e0edd5;margin:0 -7px;padding:0 7px;border-left:2px solid var(--green)}body.focus-mode .sidebar{display:none}body.focus-mode main{margin-left:0;max-width:1600px;margin-inline:auto}body.focus-mode .lab-body{min-height:510px}body.focus-mode .stage{min-height:510px}body.focus-mode .visual-svg{max-height:385px}.next-cue{margin-top:15px;text-align:center;font-size:11px;color:#97a389}.source-note{font-size:10px;color:#9ba68e;margin-top:12px}.bird-route-note{margin-top:8px;font-size:11px;color:var(--green)}
+@keyframes cell-pop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}@keyframes flow{to{stroke-dashoffset:-24}}@keyframes slide-in{from{opacity:0;transform:translateX(-9px)}to{opacity:1;transform:translateX(0)}}@keyframes flap{50%{transform:rotate(-22deg)}}@keyframes draw{to{stroke-dashoffset:0}}
+@media(min-width:1600px){main{padding-inline:58px}.lab-body{grid-template-columns:minmax(0,1fr) 330px}.stage{padding:29px}.narrative{padding:30px}.lab-body{min-height:470px}}
+@media(max-width:1200px){:root{--sidebar:195px}main{padding:0 25px}.sidebar{padding-inline:15px}.lab-body{grid-template-columns:minmax(0,1fr) 245px}.stage{padding:20px 15px}.narrative{padding:21px 17px}.player{gap:12px}.data-controls input{width:145px}.array{gap:4px}.array-cell{font-size:17px}.lab-toolbar{padding-inline:16px}.data-controls{gap:6px}.brief{gap:18px;padding:16px 19px}.player #finish{display:none}}
+@media(max-width:960px){:root{--sidebar:172px}.nav-item{font-size:12px;gap:8px;padding-inline:8px}.brand{font-size:17px}.brand small{font-size:8px}.brand-mark{width:32px;height:37px}.lab-body{grid-template-columns:1fr}.narrative{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.step-kicker{grid-column:1/-1;margin:0}.narrative h2{font-size:18px;margin:0}.narrative>p{grid-row:3;min-height:0}.formula{grid-column:2;grid-row:2/4;margin:0;align-self:start}.insight{grid-column:1/-1;margin:0}.legend{grid-column:1/-1;margin-top:7px}.stage{min-height:360px}.lab-toolbar{align-items:flex-start}.data-controls{justify-content:flex-end}.lab-label{padding-top:5px}h1{font-size:29px}.takeaway-grid{gap:8px}.takeaway{padding:13px}.reference-grid{grid-template-columns:1fr}.sidebar-note{padding-inline:8px}.speed{display:none}}
+@media(max-width:680px){.sidebar{position:static;width:auto;padding:14px 18px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:17px}.brand small{display:none}.brand-mark{width:29px;height:31px;font-size:24px}.course-label,.sidebar-note,.source-link{display:none}nav{display:flex;overflow:auto;gap:5px;margin-top:13px}.nav-item{flex-shrink:0;padding:8px 10px;font-size:11px}.nav-item small,.nav-number{display:none}main{margin-left:0;padding:0 15px}.topbar{height:49px;font-size:10px}.topbar>div{gap:12px}.offline{display:none}.lesson-heading{padding:23px 0 18px}h1{font-size:27px}.lesson-heading p{font-size:12px}.brief{grid-template-columns:1fr;gap:12px;font-size:12px}.brief>div+div{border-left:0;border-top:1px solid #d4dfcf;padding:12px 0 0}.method-tabs{gap:5px}.method-tab{font-size:10px;padding:7px 10px}.lab-toolbar{flex-direction:column;gap:9px}.data-controls{justify-content:flex-start}.data-controls input{width:146px}.stage{padding:17px 11px;min-height:320px}.narrative{padding:17px 16px}.narrative h2{font-size:16px}.narrative>p{font-size:12px}.formula{font-size:11px;padding:11px 8px}.player{padding:12px 10px;gap:10px}.player-buttons{gap:4px}.icon-button{min-width:26px}.play-button{width:69px}.timeline{gap:7px}.takeaway-grid{grid-template-columns:1fr}.takeaway{padding:12px 15px}.takeaway .take-number{float:left;margin:3px 12px 0 0}.takeaway p{margin-left:25px}.section-title small{display:none}footer{font-size:9px;gap:12px}.stat{padding:7px 9px}.stat strong{font-size:19px}.array-cell{font-size:15px;padding:8px 3px}.array-unit{min-width:26px}.array-unit small{font-size:9px}.map-grid{gap:7px}.map-card{padding:10px;font-size:11px}.bird-layout{grid-template-columns:minmax(0,1fr) 65px;gap:7px}.dp-table{border-spacing:3px}.dp-cell{min-width:29px;height:29px}.dp-table th.row-head{min-width:47px}.visual-svg{min-height:150px}.concept-caption{font-size:16px}.comparison-sub{font-size:10px}}
+.formula{white-space:pre-line}.char.pending{opacity:.4}.source-note{line-height:1.8}.dependency-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.path-draw{animation-duration:.6s}#classroom-chapter{display:none}
+@media(min-width:961px){body.focus-mode main{padding:0 26px}body.focus-mode .topbar{height:46px}body.focus-mode .lesson-heading{padding:12px 0 8px}body.focus-mode .lesson-heading h1{font-size:27px}body.focus-mode .lesson-heading .eyebrow,body.focus-mode .lesson-heading p,body.focus-mode .brief,body.focus-mode .understanding,body.focus-mode .reference-grid,body.focus-mode footer{display:none}body.focus-mode .method-tabs{margin-bottom:12px}body.focus-mode .lab{height:calc(100dvh - 166px);min-height:440px;display:flex;flex-direction:column}body.focus-mode .lab-body{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 340px}body.focus-mode .stage{min-height:0;overflow:auto;padding:18px 24px}body.focus-mode .narrative{padding:22px 24px;overflow:auto}body.focus-mode .narrative h2{font-size:24px}body.focus-mode .narrative>p{font-size:15px}body.focus-mode .formula{font-size:15px;margin:15px 0}body.focus-mode .insight{font-size:13px}body.focus-mode .stage .visual-svg{max-height:250px}body.focus-mode .stat-row{margin-bottom:14px}body.focus-mode .array{margin:12px 0 9px}body.focus-mode .table-scroll{max-height:260px}body.focus-mode .player{flex-shrink:0}body.focus-mode .callout{margin-top:10px}body.focus-mode .lab-toolbar{padding-block:11px}body.focus-mode #classroom-chapter{display:block}body.focus-mode .visual-label{font-size:12px}body.focus-mode .dp-cell{font-size:14px}body.focus-mode .concept-caption{margin-top:7px}body.focus-mode .height-costs{gap:2px}body.focus-mode .height-cost{padding:1px 7px}}
+@media(min-width:961px){body.focus-mode .stage .bird-svg{max-height:380px;height:clamp(260px,40vh,380px)}body.focus-mode .bird-svg .svg-caption{font-size:12px}body.focus-mode .dp-table:not(.large) .dp-cell{min-width:43px;height:39px;font-size:17px}body.focus-mode .dp-table th{font-size:12px}body.focus-mode .table-scroll{max-height:340px}body.focus-mode .height-cost{font-size:12px;padding:3px 7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#intro"><span class="brand-mark">∑</span><span>看见算法<small>ALGORITHM STUDIO</small></span></a>
+    <div class="course-label">习题课 03 <span>动态规划</span></div>
+    <nav id="chapters" aria-label="课程章节"></nav>
+    <div class="sidebar-note"><span class="tiny-dot"></span>把每一次选择，变成看得见的一步。<div class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> 逐步讲解<br><kbd>Space</kbd> 播放 / 暂停</div></div>
+    <a class="source-link" href="习题课3题解.pdf" target="_blank" rel="noopener">打开原始题解 PDF ↗</a>
+  </aside>
+  <main>
+    <header class="topbar"><span>算法习题课 <span class="slash">/</span> 第三讲</span><div><select id="classroom-chapter" aria-label="课堂模式切换章节"></select><span class="offline"><i></i>离线可用</span><button id="focus-btn" class="text-button" title="隐藏侧栏，放大教学区域">课堂模式 ↗</button></div></header>
+    <section class="lesson-heading"><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><p id="subtitle"></p></section>
+    <div class="method-tabs" id="method-tabs" role="tablist" aria-label="算法方法"></div>
+    <section class="brief" aria-label="题目与状态定义"><div><div class="mini-label">先读懂问题</div><div id="problem"></div></div><div><div class="mini-label">这次只记住这一件事</div><div id="state-definition"></div></div></section>
+    <section class="lab" aria-label="交互式算法演示">
+      <div class="lab-toolbar"><div class="lab-label"><span class="live-dot"></span>动画实验室</div><div class="data-controls"><label for="preset">示例</label><select id="preset" aria-label="选择示例"></select><input id="custom-input" aria-label="自定义数据"><button id="apply-input" class="small-button">应用</button></div></div>
+      <p id="input-error" class="input-error" role="alert" hidden></p>
+      <div class="lab-body"><div class="stage" id="stage" aria-label="算法状态可视化"></div><aside class="narrative"><div class="step-kicker" id="step-kicker"></div><h2 id="step-title"></h2><p id="step-description"></p><div class="formula" id="step-formula"></div><div class="insight" id="step-insight"></div><div class="legend"><span><i class="legend-dot current"></i>正在计算</span><span><i class="legend-dot dependency"></i>依赖 / 候选</span><span><i class="legend-dot selected"></i>已选最优</span></div></aside></div>
+      <div class="player"><div class="player-buttons"><button id="reset" class="icon-button" title="回到第一步" aria-label="回到第一步">↺</button><button id="prev" class="icon-button" title="上一步" aria-label="上一步">‹</button><button id="play" class="play-button">▶ 播放</button><button id="next" class="icon-button" title="下一步" aria-label="下一步">›</button></div><div class="timeline"><input id="seek" type="range" min="0" max="1" value="0" aria-label="动画进度"><span id="step-count"></span></div><label class="speed">节奏 <select id="speed" aria-label="播放速度"><option value="2400">慢速</option><option value="1500" selected>适中</option><option value="700">快速</option></select></label><button id="finish" class="text-button">看最终结果 ↗</button></div>
+    </section>
+    <section class="understanding"><div class="section-title"><span>把动画变成解题能力</span><small>先说清楚，再写代码</small></div><div id="takeaways" class="takeaway-grid"></div></section>
+    <section class="reference-grid"><details id="code-panel"><summary>递推与参考代码 <span id="code-language">C++17 核心函数</span></summary><p id="complexity"></p><pre><code id="code"></code></pre></details><details id="pitfalls-panel" open><summary>容易混淆的地方 <span>理解检查</span></summary><div id="pitfalls"></div><div id="quiz"></div></details></section>
+    <footer><span>依据《习题课3题解》编排 · 所有演示在本地计算</span><span>观察 → 预测 → 单步验证</span></footer>
+  </main>
+  <script>
+/* Pure trace generators. Every frame is a reproducible algorithm state. */
+(function(root){
+'use strict';
+const INF=Infinity;
+const copy=x=>x.map(r=>Array.isArray(r)?r.slice():r);
+const fmt=x=>Number.isFinite(x)?String(x):'∞';
+function prefix(a){
+  const p=[0];for(const x of a)p.push(p[p.length-1]+x);
+  const frames=[];let best=-INF,bL=0,bR=-1,min=0,minAt=0;
+  const push=(phase,r,title,desc,formula,extra={})=>frames.push({phase,r,p:p.slice(),a:a.slice(),min,minAt,best,bL,bR,title,desc,formula,...extra});
+  push('init',0,'把一段的和，变成两点之差','p[r] 是前 r 项的和。区间 [l,r] 的和等于 p[r] − p[l−1]。先放好空前缀 p[0]=0。','sum(l,r) = p[r] − p[l−1]');
+  for(let r=1;r<=a.length;r++){
+    push('prefix',r,`先求右端点的前缀和 p[${r}]`,`把第 ${r} 项 ${a[r-1]} 加到前缀上。接下来只需为这个右端点找到最好的左边界。`,`p[${r}] = ${p[r-1]} + (${a[r-1]}) = ${p[r]}`);
+    if(p[r-1]<min){min=p[r-1];minAt=r-1;}
+    push('minimum',r,'在右端点之前，找最低的前缀',`只允许选 p[0] 到 p[${r-1}]。目前最小值是 p[${minAt}]=${min}，因此候选区间从第 ${minAt+1} 项开始。`,`minPrefix = min(p[0…${r-1}]) = ${min}`);
+    const candidate=p[r]-min;
+    if(candidate>best){best=candidate;bL=minAt;bR=r-1;}
+    push('compare',r,'做一次减法，再更新全局答案',`以第 ${r} 项结尾的最优区间为 [${minAt+1},${r}]，和为 ${candidate}。目前所有右端点中的最大值是 ${best}。`,`${p[r]} − (${min}) = ${candidate}；best = ${best}`,{candidate});
+  }
+  push('done',a.length,`最大子段和是 ${best}`,`最终保留第 ${bL+1} 到第 ${bR+1} 项：[${a.slice(bL,bR+1).join(', ')}]。每个右端点只做常数次比较。`,`答案 = ${best} · 时间 O(n) · 额外空间 O(1)`);
+  return {frames,result:best,range:[bL,bR]};
+}
+function kadane(a){
+  const frames=[];let end=a[0],start=0,best=end,bL=0,bR=0;const d=[end];
+  const push=(phase,i,title,desc,formula,extra={})=>frames.push({phase,i,a:a.slice(),d:d.slice(),end,start,best,bL,bR,title,desc,formula,...extra});
+  push('init',0,'状态必须以当前位置结尾','dp[i] 不是前 i 项中任意位置的最好答案，而是必须选第 i 项、并且以它结尾的最大连续子段和。第一项只能选自己。',`dp[1] = ${end}；best = ${end}`);
+  for(let i=1;i<a.length;i++){
+    const extend=end+a[i],fresh=a[i];
+    push('choice',i,'只比较：重新开始，还是接上前段',`当前数是 ${a[i]}。如果前段的最优和为负，接上它只会拖累；若非负，就值得接上。`,`dp[${i+1}] = max(${fresh}, ${end} + (${a[i]}))`,{extend,fresh});
+    if(fresh>extend){end=fresh;start=i;}else end=extend;
+    d.push(end);if(end>best){best=end;bL=start;bR=i;}
+    push('commit',i,end===fresh&&fresh>extend?'负的历史就放下，从这里重开':'保留更好的延续，把这一项接上',`dp[${i+1}]=${end}，只代表以当前位置结尾的最好结果。全局答案还要与历史的 best 比较。`,`dp[${i+1}] = ${end}；best = ${best}`,{extend,fresh});
+  }
+  push('done',a.length-1,`最大子段和仍然是 ${best}`,`得到区间 [${bL+1},${bR+1}]。前缀和法寻找最小左前缀；这个方法直接保留最好的“结尾”。两者算的是同一组区间。`,`dp[i] = max(a[i], dp[i−1]+a[i])`);
+  return {frames,result:best,range:[bL,bR]};
+}
+function knapsack(items,T,mode='table'){
+  const table=Array.from({length:items.length+1},()=>Array(T+1).fill(0)),frames=[],dp=Array(T+1).fill(0);
+  const push=(phase,i,j,old,title,desc,formula,extra={})=>frames.push({phase,i,j,items:items.map(x=>x.slice()),T,mode,table:copy(table),dp:dp.slice(),old:old.slice(),title,desc,formula,...extra});
+  push('init',0,0,dp,'一株草药，最多选一次','dp[i][t]：只考虑前 i 株草药，总耗时不超过 t 的最大价值。不要求恰好用完时间，所以边界整行是 0。','dp[0][t] = 0');
+  for(let i=1;i<=items.length;i++){
+    const [w,v]=items[i-1],old=dp.slice();
+    push('item',i,-1,old,`现在考虑草药 ${i}：耗时 ${w}，价值 ${v}`,mode==='forward'?'这是故意展示的错误顺序：小容量先更新，后面可能读到本轮刚写入的值。':'对每个时间预算，比较“不采它”和“采一次”。采一次时，要读上一轮剩余预算的最优值。',`不采 = 旧值；采 = 旧 dp[t−${w}] + ${v}`);
+    const js=mode==='reverse'?Array.from({length:Math.max(0,T-w+1)},(_,k)=>T-k):mode==='forward'?Array.from({length:Math.max(0,T-w+1)},(_,k)=>w+k):Array.from({length:T+1},(_,k)=>k);
+    for(const j of js){
+      const skip=mode==='table'?table[i-1][j]:dp[j];
+      const source=j>=w?(mode==='table'?table[i-1][j-w]:dp[j-w]):-INF;
+      const take=source+v,value=Math.max(skip,take);
+      const reused=mode==='forward'&&j>=w&&dp[j-w]!==old[j-w];
+      dp[j]=value;table[i][j]=value;
+      push('cell',i,j,old,reused?'注意：同一株草药被重复使用了':j<w?'时间不够，只能不采':take>skip?'采它更好，更新这一格':'不采也不差，保留已有最优值',j<w?`预算 ${j} 小于耗时 ${w}，不能采第 ${i} 株。`:`预算 ${j}：不采是 ${skip}；采一次需要从预算 ${j-w} 的 ${source} 出发，再加价值 ${v}。${reused?'这个来源已含本株草药，违反 0-1 限制。':''}`,j<w?`dp[${i}][${j}] = ${skip}`:`max(${skip}, ${fmt(take)}) = ${value}`,{skip,take,sourceIndex:j-w,reused});
+    }
+    if(mode!=='table')table[i]=dp.slice();
+  }
+  push('done',items.length,T,dp,mode==='forward'?'正序得到的不是 0-1 背包答案':`最多获得价值 ${dp[T]}`,mode==='forward'?'正序读到本轮数据，允许当前物品重复使用；这对应完全背包的更新思路。切换“倒序压缩”查看正确结果。':'答案在容量上限 T 的格子。这里的容量语义是“不超过”，无需再找恰好耗时为 T 的方案。',`dp[T] = ${dp[T]} · 时间 O(MT)`);
+  return {frames,result:dp[T],table};
+}
+function palindromeRoute(s){
+  const n=s.length,d=Array.from({length:n},()=>Array(n).fill(0));
+  for(let len=2;len<=n;len++)for(let l=0;l+len<=n;l++){const r=l+len-1;d[l][r]=s[l]===s[r]?(len===2?0:d[l+1][r-1]):Math.min(d[l+1][r],d[l][r-1])+1;}
+  let l=0,r=n-1,left=[],right=[],steps=[];
+  while(l<=r){
+    if(l===r){left.push({c:s[l],inserted:false});steps.push({l,r,kind:'center',char:s[l],left:copy(left),right:copy(right)});break;}
+    if(s[l]===s[r]){left.push({c:s[l],inserted:false});right.unshift({c:s[r],inserted:false});steps.push({l,r,kind:'match',char:s[l],left:copy(left),right:copy(right)});l++;r--;}
+    else if(d[l+1][r]<=d[l][r-1]){left.push({c:s[l],inserted:false});right.unshift({c:s[l],inserted:true});steps.push({l,r,kind:'insert-right',char:s[l],left:copy(left),right:copy(right)});l++;}
+    else {left.push({c:s[r],inserted:true});right.unshift({c:s[r],inserted:false});steps.push({l,r,kind:'insert-left',char:s[r],left:copy(left),right:copy(right)});r--;}
+  }
+  return {result:n?d[0][n-1]:0,chars:left.concat(right),steps,table:d};
+}
+function lcs(s){
+  const rev=[...s].reverse().join(''),n=s.length,dp=Array.from({length:n+1},()=>Array(n+1).fill(0)),frames=[];
+  const push=(phase,i,j,title,desc,formula,extra={})=>frames.push({phase,i,j,s,rev,dp:copy(dp),title,desc,formula,...extra});
+  push('init',0,0,'先把字符串反过来','比较原串和反串的公共子序列长度 L。这个长度等于原串的最长回文子序列长度，需要插入的字符数就是 n−L。','答案 = n − LCS(s, reverse(s))');
+  for(let i=1;i<=n;i++)for(let j=1;j<=n;j++){
+    const match=s[i-1]===rev[j-1];dp[i][j]=match?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+    push('cell',i,j,match?'末尾字符相同：接在左上角后面':'末尾不同：试着忽略其中一个',match?`原串的 ${s[i-1]} 与反串的 ${rev[j-1]} 匹配。两段更短前缀的共同长度 ${dp[i-1][j-1]}，可以增加 1。`:`${s[i-1]} 和 ${rev[j-1]} 不同。忽略原串末尾看上方，忽略反串末尾看左方，保留较大值。`,match?`dp[${i}][${j}] = ${dp[i-1][j-1]} + 1 = ${dp[i][j]}`:`dp[${i}][${j}] = max(${dp[i-1][j]}, ${dp[i][j-1]}) = ${dp[i][j]}`,{match});
+  }
+  const route=palindromeRoute(s);
+  push('length',n,n,`最少插入 ${n-dp[n][n]} 个字符`,`最长公共子序列长度是 ${dp[n][n]}，也就是可以保留的最长回文骨架长度。其余字符补上对称伙伴。`,`${n} − ${dp[n][n]} = ${n-dp[n][n]}`);
+  for(const step of route.steps){
+    const desc=step.kind==='match'?`两端的 ${step.char} 已配对，直接保留，继续看内部。`:step.kind==='center'?`剩下的 ${step.char} 放在回文中心，不需要插入。`:`为字符 ${step.char} 在${step.kind==='insert-right'?'右':'左'}侧补一个镜像字符。绿色字符表示新增。`;
+    push('reconstruct',n,n,'把最少插入变成看得见的回文',desc,'配对两端 → 缩小区间 → 得到回文',{route:step,chars:step.left.concat(step.right)});
+  }
+  push('done',n,n,`${s} → ${route.chars.map(x=>x.c).join('')}`,`原字符顺序不变，绿色位置是插入的 ${route.result} 个字符。这里用区间最少插入表回溯构造，避免任意 LCS 回溯在并列选择时不一定给出回文的问题。`,`最少插入 ${route.result} · 时间 O(n²) · 空间 O(n²)`,{chars:route.chars});
+  return {frames,result:n-dp[n][n],dp,route};
+}
+function subsequence(a,increasing=false){
+  const dp=Array(a.length).fill(1),parent=Array(a.length).fill(-1),frames=[];let best=0;
+  const pathAt=i=>{const p=[];while(i>=0){p.unshift(i);i=parent[i];}return p;};
+  const push=(phase,i,j,title,desc,formula,extra={})=>frames.push({phase,i,j,a:a.slice(),dp:dp.slice(),parent:parent.slice(),increasing,best:dp[best],path:pathAt(best),title,desc,formula,...extra});
+  push('init',-1,-1,increasing?'第二问：先寻找严格上升链':'第一问：一套系统能接多长',increasing?'严格上升链中的任意两枚导弹无法由同一套系统按顺序拦截，因此链长是系统数量的下界。先用 DP 算这个长度。':'一套系统可以跳过导弹，但选中的高度必须依到达顺序不增加。每一枚单独都能形成长度 1。',increasing?'h[j] < h[i]：严格上升':'h[j] ≥ h[i]：允许等高');
+  for(let i=0;i<a.length;i++){
+    push('start',i,-1,`让第 ${i+1} 枚导弹作为结尾`,`先保底选它自己，长度为 1；再依次检查前面的导弹能否接过来。`,`dp[${i+1}] ≥ 1`);
+    for(let j=0;j<i;j++){
+      const eligible=increasing?a[j]<a[i]:a[j]>=a[i],candidate=dp[j]+1,improved=eligible&&candidate>dp[i];
+      if(improved){dp[i]=candidate;parent[i]=j;}if(dp[i]>dp[best])best=i;
+      push('compare',i,j,eligible?(improved?'可以接上，而且更长':'可以接上，但没有更优'):'高度不满足，不能接这条边',`前一枚候选高度 ${a[j]}，当前高度 ${a[i]}。${eligible?`候选长度 ${dp[j]}+1=${candidate}，当前保留 ${dp[i]}。`:'按本问的高度约束不能相接。'}`,`${a[j]} ${increasing?'<':'≥'} ${a[i]}：${eligible?'成立':'不成立'}`,{eligible,improved});
+    }
+  }
+  push('done',a.length-1,-1,increasing?`严格上升链长 ${dp[best]}，最少需要 ${dp[best]} 套`:`一套系统最多拦截 ${dp[best]} 枚`,increasing?'下界由严格上升链给出；“系统分配”动画会构造恰好这么多套系统，从另一侧验证答案。':'绿色标出一条最优不上升子序列。保持原来的先后顺序，可以不连续，但相邻选中高度不能增加。',increasing?'最少不上升链划分数 = 最长严格上升子序列长度':'答案 = max(dp[i])');
+  return {frames,result:dp[best],path:pathAt(best)};
+}
+function systems(a){
+  const frames=[],groups=[],tails=[];
+  const push=(phase,i,chosen,title,desc,formula)=>frames.push({phase,i,a:a.slice(),groups:copy(groups),tails:tails.slice(),chosen,title,desc,formula});
+  push('init',-1,-1,'给所有导弹安排系统','每来一枚高度 h，选“末尾高度 ≥ h”的系统中，末尾最低的一套。能省着用就不开新系统。','选择 min{tail ≥ h}；不存在则新建');
+  for(let i=0;i<a.length;i++){
+    let at=-1;for(let k=0;k<tails.length;k++)if(tails[k]>=a[i]&&(at<0||tails[k]<tails[at]))at=k;
+    const fresh=at<0,old=fresh?null:tails[at];if(fresh){at=groups.length;groups.push([]);tails.push(a[i]);}groups[at].push(a[i]);tails[at]=a[i];
+    push('assign',i,at,fresh?`没有系统能接住，新增第 ${at+1} 套`:`交给第 ${at+1} 套，末尾高度降为 ${a[i]}`,fresh?`已有系统末尾都低于 ${a[i]}，无法向上打。必须增加一套。`:`在可用末尾中 ${old} 最接近 ${a[i]}。保留末尾更高的系统，给之后更高的导弹留机会。`,`系统数 = ${groups.length}`);
+  }
+  push('done',a.length-1,-1,`恰好 ${groups.length} 套覆盖所有导弹`,'每条轨道都是不上升子序列。这个构造与严格上升链的长度一致：下界与可行方案相遇，得到最优值。',`最少系统数 = ${groups.length}`);
+  return {frames,result:groups.length,groups};
+}
+function tailsTrace(a,increasing=true){
+  const tails=[],frames=[];
+  const push=(phase,i,title,desc,formula,extra={})=>frames.push({phase,i,a:a.slice(),tails:tails.slice(),increasing,title,desc,formula,...extra});
+  push('init',-1,'同长度，只留最有潜力的结尾',increasing?'严格上升：长度相同，末尾越小越好。tails[k] 保存长度 k+1 的最小末尾。':'不上升：长度相同，末尾越大越好。tails[k] 保存长度 k+1 的最大末尾。',increasing?'找第一个 ≥ h 的位置':'找第一个 < h 的位置（降序表）');
+  for(let i=0;i<a.length;i++){
+    let lo=0,hi=tails.length;
+    while(lo<hi){const mid=(lo+hi)>>1;push('search',i,`二分检查位置 ${mid+1}`,`当前候选区间 [${lo+1}, ${hi+1})，中间末尾是 ${tails[mid]}，新高度是 ${a[i]}。`,increasing?`${tails[mid]} < ${a[i]} ?`:`${tails[mid]} ≥ ${a[i]} ?`,{lo,hi,mid});if(increasing?tails[mid]<a[i]:tails[mid]>=a[i])lo=mid+1;else hi=mid;}
+    const append=lo===tails.length;tails[lo]=a[i];
+    push('update',i,append?`可以延长，长度变成 ${tails.length}`:`改善长度 ${lo+1} 的结尾`,append?'找到的位置在表尾，说明可以接出更长的合法子序列。':'替换一个结尾只改善未来的机会，不代表当前答案长度增加。',`tails[${lo+1}] = ${a[i]}`,{at:lo});
+  }
+  push('done',a.length-1,`答案长度为 ${tails.length}`,'tails 是每种长度的最优结尾集合，各格可能来自不同子序列，不能直接当成一条真实拦截路线。',`时间 O(n log n) · 空间 O(n)`);
+  return {frames,result:tails.length};
+}
+const birdExamples={
+  teaching:{n:6,m:8,moves:[[2,2],[2,3],[3,2],[2,2],[1,3],[2,2]],pipes:[[2,2,6],[4,4,8],[6,1,5]]},
+  success:{n:10,m:10,moves:[[3,9],[9,9],[1,2],[1,3],[1,2],[1,1],[2,1],[2,1],[1,6],[2,2]],pipes:[[1,2,7],[5,1,5],[6,3,5],[7,5,8],[8,7,9],[9,1,3]]},
+  failure:{n:10,m:10,moves:[[1,2],[3,1],[2,2],[1,8],[1,8],[3,2],[2,1],[2,1],[2,2],[1,2]],pipes:[[1,0,2],[6,7,9],[9,1,4],[3,8,10]]},
+  cap:{n:3,m:6,moves:[[4,2],[4,3],[4,1]],pipes:[[1,4,7],[2,4,7],[3,4,7]]}
+};
+function bird(cfg){
+  const {n,m,moves,pipes}=cfg,pipeMap=new Map(pipes.map(p=>[p[0],[p[1],p[2]]])),frames=[],rows=[Array(m+1).fill(0)],parents=[Array(m+1).fill(null)];rows[0][0]=INF;let prev=rows[0].slice(),passed=0,failed=false,failColumn=0;
+  const push=(phase,i,cost,title,desc,formula,extra={})=>frames.push({phase,i,cfg,cost:cost.slice(),prev:prev.slice(),passed,rows:copy(rows),title,desc,formula,...extra});
+  push('init',0,prev,'起点可以是任意合法整数高度','在 x=0 的高度 1…m 上，最少点击数都是 0。其它尚未算出的状态为 ∞。每个时间段只能选择点击上升，或不点击下落。','dp[0][1…m] = 0；不可达 = ∞');
+  for(let i=1;i<=n;i++){
+    const [x,y]=moves[i-1],up=Array(m+1).fill(INF),par=Array(m+1).fill(null);
+    // The upward-only temporary layer must not contain any falling state.
+    for(let h=1;h<=m;h++)if(Number.isFinite(prev[h])){const to=Math.min(m,h+x),v=prev[h]+1;if(v<up[to]){up[to]=v;par[to]={from:h,clicks:1};}}
+    push('first',i,up,`第 ${i} 列：先枚举“点一次”`,`这一段每次点击上升 ${x}。只从上一列出发；超过天花板的高度统一压到 m=${m}。`,`up[min(m,h+${x})] ← dp[${i-1}][h]+1`,{x,y});
+    for(let h=1;h<m;h++)if(Number.isFinite(up[h])){const to=Math.min(m,h+x),v=up[h]+1;if(v<up[to]){up[to]=v;par[to]={from:par[h].from,clicks:par[h].clicks+1};push('repeat',i,up,`同一时间段，再点击一次`, `从本列的上升状态 ${h} 继续加 ${x}，到达 ${to}。横坐标不再前进，只增加点击次数。`,`up[${to}] = up[${h}]+1 = ${v}`,{x,y,fromHeight:h,toHeight:to});}}
+    const cost=up.slice();
+    for(let h=y+1;h<=m;h++)if(prev[h]<cost[h-y]){cost[h-y]=prev[h];par[h-y]={from:h,clicks:0};}
+    push('fall',i,cost,'再比较“不点击，自由下落”',`下落 ${y}，点击数不增加。下落只从上一列读取，不能接在本列点击之后。高度 ≤0 的状态无效。`,`dp[${i}][h] = min(up[h], dp[${i-1}][h+${y}])`,{x,y});
+    const pipe=pipeMap.get(i);if(pipe){const [l,h]=pipe;for(let j=1;j<=m;j++)if(j<=l||j>=h){cost[j]=INF;par[j]=null;}}
+    rows.push(cost.slice());parents.push(par);
+    const reachable=cost.slice(1).some(Number.isFinite);
+    if(!reachable){failed=true;failColumn=i;push('failed',i,cost,`第 ${i} 列已无可达高度`, `所有状态都被淘汰，最远只能到此前的列。已经成功穿过 ${passed} 根管道；当前这根不计入。`,`输出 0，${passed}`,{pipe});break;}
+    if(pipe)passed++;
+    push('filter',i,cost,pipe?`通过管道：只保留 ${pipe[0]} < h < ${pipe[1]}`:'这一列没有管道，保留所有合法高度',pipe?`管道边缘也会碰撞，所以是不含边界的开区间。筛选后仍有可达状态，已通过 ${passed} 根管道。`:'每个高度只保留到这里的最少点击数。下一列不需要知道更早的完整操作历史。',pipe?`h ≤ ${pipe[0]} 或 h ≥ ${pipe[1]} ⇒ ∞`:`可达高度数 = ${cost.slice(1).filter(Number.isFinite).length}`,{pipe});
+    prev=cost;
+  }
+  let result=passed,path=[];
+  if(!failed){let h=1;for(let k=2;k<=m;k++)if(prev[k]<prev[h])h=k;result=prev[h];for(let i=n;i>=1;i--){const p=parents[i][h];path.unshift({i,h,clicks:p.clicks});h=p.from;}path.unshift({i:0,h,clicks:0});
+    for(let k=1;k<path.length;k++){const node=path[k];push('route',node.i,rows[node.i],`沿最优路线前进到第 ${node.i} 列`,node.clicks?`这一时间段点击 ${node.clicks} 次，从高度 ${path[k-1].h} 上升到 ${node.h}。`:`这一段不点击，从高度 ${path[k-1].h} 下落到 ${node.h}。`,`累计点击 = ${path.slice(1,k+1).reduce((s,p)=>s+p.clicks,0)}`,{path:path.slice(0,k+1),toHeight:node.h,passed:pipes.filter(p=>p[0]<=node.i).length});}
+    push('done',n,prev,`成功到达，最少点击 ${result} 次`,'最后一列的任意高度都算成功，取其中最小值。下面显示一条达到最优值的完整路线。',`输出 1，${result} · 时间 O(nm)`,{path});
+  }
+  return {frames,success:!failed,result,passed,path,rows,failColumn};
+}
+root.Lesson3Core={prefix,kadane,knapsack,lcs,palindromeRoute,subsequence,systems,tailsTrace,bird,birdExamples,fmt};
+if(typeof module!=='undefined')module.exports=root.Lesson3Core;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+  <script>
+window.Lesson3Content={
+  "intro": {
+    "num": "00",
+    "short": "先学会怎样想",
+    "en": "THE BIG PICTURE",
+    "title": "动态规划，把历史变小",
+    "subtitle": "不用先背公式。先问：走到同一个局面时，过去的哪些信息还会影响未来？",
+    "methods": [
+      [
+        "overview",
+        "共同思路"
+      ]
+    ],
+    "problem": "许多选择会抵达<strong>同一个局面</strong>。如果它们以后的可选操作完全相同，还需要保留每一条历史吗？",
+    "state": "状态描述局面；dp 保存这个局面的<strong>最优代价或最大收益</strong>。",
+    "takeaways": [
+      [
+        "状态是一句完整的话",
+        "说清考虑了什么、资源约束是什么、是否必须以当前位置结尾。"
+      ],
+      [
+        "转移是一份完整的分类",
+        "枚举最后一步从哪里来，既不遗漏合法选择，也不混入非法路径。"
+      ],
+      [
+        "顺序来自依赖关系",
+        "先计算被依赖的状态，再计算当前状态。压缩空间也必须保持这个关系。"
+      ]
+    ],
+    "pitfalls": [
+      "状态必须包含所有影响未来的信息，合并历史才安全。",
+      "只保留状态的最优值，不等于只选眼前最好的动作；合法来源仍要全部比较。",
+      "“空选择收益为 0”和“不可达代价为 ∞”不能混用。"
+    ],
+    "quiz": {
+      "q": "两条历史能安全合并的关键是什么？",
+      "options": [
+        "路径一样长",
+        "未来的选择与代价只由同一状态决定",
+        "已用时间相同"
+      ],
+      "answer": 1,
+      "why": "状态包含全部影响未来的信息后，才能只保留更优的历史。"
+    },
+    "complexity": "状态 → 选择 → 转移 → 边界 → 顺序 → 答案。",
+    "code": "// 这是一份思考顺序，不是固定代码模板\ninitialize(dp);  // 空局面 / 不可达\nfor (state : dependency_order) {\n    for (previous : valid_predecessors(state)) {\n        dp[state] = better(dp[state],\n                           dp[previous] + cost);\n    }\n}\nreturn extract_answer(dp);"
+  },
+  "prefix": {
+    "num": "01",
+    "short": "最大子段和",
+    "en": "P1115 · MAXIMUM SUBARRAY",
+    "title": "一段连续的数，怎样选最好？",
+    "subtitle": "相同的题目，两种压缩历史的方式：找最低的前缀，或留下最好的结尾。",
+    "methods": [
+      [
+        "prefix",
+        "前缀和法"
+      ],
+      [
+        "kadane",
+        "动态规划法"
+      ]
+    ],
+    "problem": "选<strong>连续、非空</strong>的一段，让和最大。原题：2, −4, 3, −1, 2, −4, 3，答案为 4。",
+    "states": {
+      "prefix": "固定右端点 r：<strong>p[r] − 最小的更早前缀</strong>。",
+      "kadane": "dp[i]：<strong>必须以第 i 项结尾</strong>的最大连续子段和。"
+    },
+    "takeaways": [
+      [
+        "前缀差就是区间和",
+        "sum(l,r)=p[r]−p[l−1]。右端点固定后，减去的前缀越小越好。"
+      ],
+      [
+        "结尾状态只有两个选择",
+        "重新开始：a[i]；接上前段：dp[i−1]+a[i]。取更大者。"
+      ],
+      [
+        "非空决定初始化",
+        "全负数时答案是最大的负数。全局答案不能默认设成 0。"
+      ]
+    ],
+    "pitfalls": [
+      "计算当前区间时，最小前缀只能来自 p[0…r−1]，否则可能选到空段。",
+      "dp[i] 是以 i 结尾，best 才是全局答案。最后一个 dp 值未必最大。",
+      "连续子段不能跳过中间元素；子序列则可以。"
+    ],
+    "quiz": {
+      "q": "[−5, −2, −8] 的最大非空子段和？",
+      "options": [
+        "0",
+        "−2",
+        "−15"
+      ],
+      "answer": 1,
+      "why": "不允许空段，选单独的 −2 最好。"
+    },
+    "complexity": "两种算法均为时间 O(n)、额外空间 O(1)。演示额外保存历史供回看。",
+    "codes": {
+      "prefix": "long long maxSubarray(const vector<int>& a) {\n    long long prefix = 0, minPrefix = 0;\n    long long best = LLONG_MIN;\n    for (int x : a) {\n        prefix += x;\n        // minPrefix 只含当前右端点之前的前缀\n        best = max(best, prefix - minPrefix);\n        minPrefix = min(minPrefix, prefix);\n    }\n    return best;\n}",
+      "kadane": "long long maxSubarray(const vector<int>& a) {\n    long long ending = a[0], best = a[0];\n    for (int i = 1; i < (int)a.size(); ++i) {\n        ending = max((long long)a[i], ending+a[i]);\n        best = max(best, ending);\n    }\n    return best;\n}"
+    }
+  },
+  "knapsack": {
+    "num": "02",
+    "short": "采药 · 0-1 背包",
+    "en": "P1048 · 0–1 KNAPSACK",
+    "title": "每株只采一次，时间留给谁？",
+    "subtitle": "先看“不采 / 采一次”的二维表，再亲眼看到一维数组为何必须倒序。",
+    "methods": [
+      [
+        "table",
+        "二维状态表"
+      ],
+      [
+        "reverse",
+        "一维倒序压缩"
+      ],
+      [
+        "forward",
+        "正序的反例"
+      ]
+    ],
+    "problem": "每株草药有耗时和价值，<strong>最多采一次</strong>。总时间不超过 T，求最大价值。教学例缩小容量，可切换原题样例。",
+    "state": "dp[i][t]：考虑前 i 株草药，耗时<strong>不超过 t</strong>的最大价值。",
+    "takeaways": [
+      [
+        "不采，继承上一轮",
+        "dp[i−1][t]：预算不变，当前草药不进入方案。"
+      ],
+      [
+        "采一次，留出时间",
+        "dp[i−1][t−w]+v：读上一轮，保证本株还没选过。"
+      ],
+      [
+        "倒序保护上一轮",
+        "大容量先更新，较小的来源格还没有被本轮改写。"
+      ]
+    ],
+    "pitfalls": [
+      "一维正序会读到本轮更新，可能重复选择当前草药。",
+      "这里不是恰好装满，所以 dp[0][t]=0。恰好装满问题需要区分不可达容量。",
+      "原题解 dp[1000] 在 T=1000 时会越界，参考代码分配 T+1 个位置。"
+    ],
+    "quiz": {
+      "q": "仅一株草药，耗时 2、价值 3；总时间 4，最大价值？",
+      "options": [
+        "3",
+        "6",
+        "4"
+      ],
+      "answer": 0,
+      "why": "每株只能采一次。正序算出 6 是重复采了同一株。"
+    },
+    "complexity": "时间 O(MT)。二维空间 O(MT)，一维倒序空间 O(T)。",
+    "codes": {
+      "table": "int herbs(int T, vector<pair<int,int>> items) {\n    int M = items.size();\n    vector<vector<int>> dp(M+1, vector<int>(T+1,0));\n    for (int i=1; i<=M; ++i) {\n        auto [w,v] = items[i-1];\n        for (int t=0; t<=T; ++t) {\n            dp[i][t] = dp[i-1][t];\n            if (t>=w)\n                dp[i][t] = max(dp[i][t],dp[i-1][t-w]+v);\n        }\n    }\n    return dp[M][T];\n}",
+      "reverse": "int herbs(int T, vector<pair<int,int>> items) {\n    vector<int> dp(T+1,0);\n    for (auto [w,v] : items) {\n        // 必须倒序：来源仍然属于上一轮\n        for (int t=T; t>=w; --t)\n            dp[t] = max(dp[t],dp[t-w]+v);\n    }\n    return dp[T];\n}",
+      "forward": "// 错误示范：不适用于 0-1 背包\nfor (auto [w,v] : items) {\n    for (int t=w; t<=T; ++t)\n        dp[t] = max(dp[t],dp[t-w]+v);\n}\n// w=2,v=3,T=4:\n// dp[2]=3 → dp[4]=dp[2]+3=6\n// 重复采了两次。改为 t 从 T 递减到 w。"
+    }
+  },
+  "palindrome": {
+    "num": "03",
+    "short": "回文字串 · LCS",
+    "en": "P1435 · PALINDROME & LCS",
+    "title": "给不对称的字符，补一个伙伴",
+    "subtitle": "原串与反串找到“回文骨架”；表格算数量，再用真实插入看见答案。",
+    "methods": [
+      [
+        "lcs",
+        "反串 + 最长公共子序列"
+      ]
+    ],
+    "problem": "插入最少字符把字符串变成回文，<strong>区分大小写</strong>。原题 Ab3bd 的答案是 2。",
+    "state": "dp[i][j]：原串前 i 个字符与反串前 j 个字符的<strong>最长公共子序列长度</strong>。",
+    "takeaways": [
+      [
+        "骨架可以不连续",
+        "这里是子序列，不是连续子串。原题解的文字混用应予区分。"
+      ],
+      [
+        "末尾相同看左上角",
+        "相同则左上角 +1，不同则取上方与左方的最大值。"
+      ],
+      [
+        "长度减去回文骨架",
+        "最少插入 = n−LPS 长度 = n−LCS(s,reverse(s))。"
+      ]
+    ],
+    "pitfalls": [
+      "空前缀对应第 0 行/列，值为 0；比较字符时下标是 i−1、j−1。",
+      "任意 LCS 回溯未必得到回文，但最优长度恒等成立。构造动画使用区间最少插入表，确保得到回文。",
+      "区间构造：两端相同直接配对；不同则补一个镜像，F(l,r)=1+min(F(l+1,r),F(l,r−1))。"
+    ],
+    "quiz": {
+      "q": "AxxByyA 中的 ABA 是什么？",
+      "options": [
+        "连续子串",
+        "子序列，但非连续子串",
+        "都不是"
+      ],
+      "answer": 1,
+      "why": "跳过 x 和 y 后，A、B、A 的相对顺序不变。"
+    },
+    "complexity": "时间 O(n²)、空间 O(n²)。仅求 LCS 长度可滚动到 O(n)；构造动画保留区间表。",
+    "code": "int minInsertions(string s) {\n    string r=s; reverse(r.begin(),r.end());\n    int n=s.size();\n    vector<vector<int>> dp(n+1,vector<int>(n+1,0));\n    for (int i=1;i<=n;++i)\n        for (int j=1;j<=n;++j) {\n            if (s[i-1]==r[j-1])\n                dp[i][j]=dp[i-1][j-1]+1;\n            else\n                dp[i][j]=max(dp[i-1][j],dp[i][j-1]);\n        }\n    return n-dp[n][n];\n}"
+  },
+  "missiles": {
+    "num": "04",
+    "short": "导弹拦截 · 双问",
+    "en": "P1020 · SUBSEQUENCES",
+    "title": "一套能拦多少？全部需要几套？",
+    "subtitle": "用依赖连线理解 DP，用系统分配理解第二问，再用二分提速。",
+    "methods": [
+      [
+        "lnis",
+        "① 最长不上升 DP"
+      ],
+      [
+        "lis",
+        "② 最长上升 DP"
+      ],
+      [
+        "systems",
+        "② 系统分配"
+      ],
+      [
+        "fastDown",
+        "二分：不上升"
+      ],
+      [
+        "fastUp",
+        "二分：严格上升"
+      ]
+    ],
+    "problem": "导弹依次到来，一套系统后续拦截高度<strong>不能高于上一次</strong>。求一套最多拦截数、拦截全部的最少套数。",
+    "states": {
+      "lnis": "dp[i]：以第 i 枚结尾的最长<strong>不上升</strong>子序列长度；允许等高。",
+      "lis": "dp[i]：以第 i 枚结尾的最长<strong>严格上升</strong>子序列长度。",
+      "systems": "选择末尾高度<strong>不低于新导弹、又尽可能低</strong>的系统。",
+      "fastDown": "tails[k]：长度 k+1 的不上升子序列的<strong>最大末尾</strong>。",
+      "fastUp": "tails[k]：长度 k+1 的严格上升子序列的<strong>最小末尾</strong>。"
+    },
+    "takeaways": [
+      [
+        "一套系统允许等高",
+        "j<i 且 h[j]≥h[i] 才能接上；单枚长度为 1。"
+      ],
+      [
+        "系统数量看严格上升",
+        "严格上升链中的任意两枚不能共用一套系统，其长度给出下界。"
+      ],
+      [
+        "二分维护最优末尾",
+        "每个长度只保留最有潜力的结尾。tails 各格未必来自同一条路线。"
+      ]
+    ],
+    "pitfalls": [
+      "第一问用 ≥，第二问 LIS 用 <。等高导弹能被一套系统全部拦截。",
+      "第二问的严格上升链是数量的证据，不是某套系统的拦截路线。",
+      "上界证明：按 LIS 结尾长度分层。同层先到的高度必不小于后到的，否则后者长度至少加 1。每层可用一套系统，故系统数≤LIS。结合下界得到相等。",
+      "O(n²) DP 在大输入下可能超时，题解的贪心 + 二分为 O(n log n)。"
+    ],
+    "quiz": {
+      "q": "[5,5,5]：一套最多拦多少，最少需要几套？",
+      "options": [
+        "1 枚，3 套",
+        "3 枚，1 套",
+        "3 枚，3 套"
+      ],
+      "answer": 1,
+      "why": "等高可以接在同一系统里，严格上升链长仅为 1。"
+    },
+    "complexity": "DP 时间 O(n²)、空间 O(n)。二分时间 O(n log n)、空间 O(n)。系统分配动画逐个比较，可用二分优化。",
+    "codes": {
+      "lnis": "int longestNonIncreasing(vector<int> h) {\n    vector<int> dp(h.size(),1);\n    int ans=0;\n    for (int i=0;i<(int)h.size();++i) {\n        for (int j=0;j<i;++j)\n            if (h[j]>=h[i]) // 等高允许\n                dp[i]=max(dp[i],dp[j]+1);\n        ans=max(ans,dp[i]);\n    }\n    return ans;\n}",
+      "lis": "int minimumSystems(vector<int> h) {\n    vector<int> dp(h.size(),1);\n    int ans=0;\n    for (int i=0;i<(int)h.size();++i) {\n        for (int j=0;j<i;++j)\n            if (h[j]<h[i]) // 严格上升\n                dp[i]=max(dp[i],dp[j]+1);\n        ans=max(ans,dp[i]);\n    }\n    return ans;\n}",
+      "systems": "int minimumSystems(vector<int> h) {\n    vector<int> tails; // 各系统末尾，升序\n    for (int x:h) {\n        auto it=lower_bound(tails.begin(),tails.end(),x);\n        if (it==tails.end()) tails.push_back(x);\n        else *it=x;\n    }\n    return tails.size();\n}",
+      "fastDown": "int longestNonIncreasing(vector<int> h) {\n    vector<int> tails; // 不升顺序\n    for (int x:h) {\n        // 第一个 < x；等高可以延长\n        auto it=upper_bound(tails.begin(),tails.end(),\n                            x,greater<int>());\n        if (it==tails.end()) tails.push_back(x);\n        else *it=x;\n    }\n    return tails.size();\n}",
+      "fastUp": "int minimumSystems(vector<int> h) {\n    vector<int> tails;\n    for (int x:h) {\n        // 第一个 >= x；等高只能替换\n        auto it=lower_bound(tails.begin(),tails.end(),x);\n        if (it==tails.end()) tails.push_back(x);\n        else *it=x;\n    }\n    return tails.size();\n}"
+    }
+  },
+  "bird": {
+    "num": "05",
+    "short": "飞扬的小鸟",
+    "en": "P1941 · FLAPPY BIRD",
+    "title": "一列一列，飞过所有可能",
+    "subtitle": "把所有操作历史压成“位置 × 高度”的最少点击数，上升、下落、管道分层看。",
+    "methods": [
+      [
+        "bird",
+        "上升 → 下落 → 管道 → 最优路线"
+      ]
+    ],
+    "problem": "每段时间向右一格。<strong>点击一次或多次则上升，零次则下落</strong>。超过顶部封顶，碰地或管道失败。成功求最少点击，失败求最多通过管道数。",
+    "state": "dp[i][h]：到第 i 列、高度 h 时的<strong>最少累计点击数</strong>。不可达为 ∞。",
+    "takeaways": [
+      [
+        "上升有两种来源",
+        "第一次点击读上一列，连续点击读本列上升临时层 up，每次 +1。"
+      ],
+      [
+        "下落是另一个选择",
+        "不点击才下落，读上一列并且 +0。不能在本列先下落再点击。"
+      ],
+      [
+        "转移后再过滤管道",
+        "只保留 l<h<r；整列不可达立即失败，当前管道不计入已通过数。"
+      ]
+    ],
+    "pitfalls": [
+      "上升状态独立计算后，再合并下落，否则会混入同一时间段既下落又点击的非法路线。",
+      "高度 m 是天花板而不是障碍，超过 m 归到 m；高度 0 是失败。",
+      "初始高度 1…m 都允许，因此初始这一整列点击数都是 0。",
+      "每一列都应检查可达性，不能只在有管道时检查；原题解代码此处不完整。"
+    ],
+    "quiz": {
+      "q": "管道边界 l=2、r=6，哪些高度安全？",
+      "options": [
+        "2、3、4、5、6",
+        "3、4、5",
+        "2、3、4、5"
+      ],
+      "answer": 1,
+      "why": "边缘也会碰撞，只有严格满足 2<h<6 的高度安全。"
+    },
+    "complexity": "每列按高度扫描，时间 O(nm)。仅求答案滚动空间 O(m)，动画为回溯保留历史。",
+    "code": "// gap[i]={下边界,上边界}，无管道为 {0,m+1}\npair<int,int> solveBird(int n,int m,\n    vector<pair<int,int>> moves,\n    vector<pair<int,int>> gap, vector<bool> hasPipe) {\n    const int INF=1000000000;\n    vector<int> prev(m+1,0); prev[0]=INF;\n    int passed=0;\n    for (int i=1;i<=n;++i) {\n        auto [x,y]=moves[i-1];\n        vector<int> up(m+1,INF);\n        // 第一次点击：上一列\n        for (int h=1;h<=m;++h)\n            up[min(m,h+x)]=min(up[min(m,h+x)],prev[h]+1);\n        // 连续点击：本列上升层，低到高\n        for (int h=1;h<m;++h)\n            up[min(m,h+x)]=min(up[min(m,h+x)],up[h]+1);\n        vector<int> cur=up;\n        // 下落：仅从上一列\n        for (int h=y+1;h<=m;++h)\n            cur[h-y]=min(cur[h-y],prev[h]);\n        auto [l,r]=gap[i];\n        for (int h=1;h<=m;++h)\n            if (h<=l || h>=r) cur[h]=INF;\n        if (*min_element(cur.begin()+1,cur.end())==INF)\n            return {0,passed};\n        if (hasPipe[i]) ++passed;\n        prev.swap(cur);\n    }\n    return {1,*min_element(prev.begin()+1,prev.end())};\n}"
+  }
+};
+window.Lesson3IntroFrames=[
+  {
+    "phase": "intro",
+    "title": "先看两条不同的历史",
+    "desc": "到同一个中转点 B，一条路线花 2，另一条花 5。如果从 B 到终点的可选操作完全相同，需要保留两条吗？",
+    "formula": "路线甲：2 + 后续代价\n路线乙：5 + 后续代价",
+    "insight": "先按“未来是否相同”归类，再比较历史代价。"
+  },
+  {
+    "phase": "merge",
+    "title": "同一个状态，只留更好的值",
+    "desc": "两条历史都到 B，后续都再花 3。保留代价 2 即可，因为代价 5 不可能反超。",
+    "formula": "dp[B] = min(2,5) = 2\ndp[终点] = 2 + 3 = 5",
+    "insight": "如果剩余资源不同，未来可能不同，资源也要进入状态。"
+  },
+  {
+    "phase": "state",
+    "title": "状态足够描述一个局面",
+    "desc": "采药要知道前几株与时间预算；小鸟要知道第几列与多高。只记其中一个通常不够。",
+    "formula": "采药：dp[i][t]\n小鸟：dp[i][h]",
+    "insight": "检验：未来是否还需要知道未记录的历史？"
+  },
+  {
+    "phase": "transition",
+    "title": "最后一步，是递推的入口",
+    "desc": "先分类最后一步。采药只有“不采当前株”与“采一次”。每种选择都回到更小的已知问题。",
+    "formula": "dp[i][t] = max(\n  dp[i−1][t],\n  dp[i−1][t−w] + v\n)",
+    "insight": "先用人话分全情况，再缩写成公式。"
+  },
+  {
+    "phase": "base",
+    "title": "边界是第一块积木",
+    "desc": "没有草药，收益为 0；小鸟到不了的位置，代价为 ∞。不能习惯性全部填 0。",
+    "formula": "最大收益：空选择 = 0\n最小代价：不可达 = ∞",
+    "insight": "最大子段和要求非空，全负数也不能返回 0。"
+  },
+  {
+    "phase": "order",
+    "title": "依赖先就绪，当前才可计算",
+    "desc": "背包读上一行；LCS 读上、左、左上；小鸟连续点击读本列低处。循环方向由依赖决定。",
+    "formula": "已知状态 → 比较合法来源 → 当前最优",
+    "insight": "压缩数组后，要问值属于哪一轮。"
+  },
+  {
+    "phase": "answer",
+    "title": "最后一格，不总是答案",
+    "desc": "背包取容量上限，LCS 取完整前缀；子序列取所有结尾最大值，小鸟取终点所有高度最小值。",
+    "formula": "状态的定义，决定答案从哪里取。",
+    "insight": "初始化、转移、答案位置都要与状态含义一致。"
+  },
+  {
+    "phase": "done",
+    "title": "带着六个问题，进入五道题",
+    "desc": "状态？选择？转移？边界？顺序？答案？之后每个动画都沿这条思路展开。",
+    "formula": "状态 → 选择 → 转移 → 边界 → 顺序 → 答案",
+    "insight": "先预测，再单步验证。"
+  }
+];
+
+
+</script>
+  <script>
+(function(){
+'use strict';
+const C=window.Lesson3Core;
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=x=>x===undefined?'·':C.fmt(x);
+const stat=items=>'<div class="stat-row">'+items.map(([label,value,cls=''])=>`<div class="stat ${cls}"><small>${label}</small><strong>${e(value)}</strong></div>`).join('')+'</div>';
+const callout=(s,cls='')=>`<div class="callout ${cls}">${s}</div>`;
+const label=(a,b='')=>`<div class="visual-label"><span>${a}</span><span>${b}</span></div>`;
+const array=(a,classes=[],start=1)=>`<div class="array">${a.map((x,i)=>`<div class="array-unit"><div class="array-cell ${classes[i]||''}">${e(val(x))}</div><small>${i+start}</small></div>`).join('')}</div>`;
+const svg=(body,w=650,h=250)=>`<svg class="visual-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="当前步骤示意"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#12695e"/></marker></defs>${body}</svg>`;
+const text=(x,y,t,cls='svg-label',extra='')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="middle" ${extra}>${e(t)}</text>`;
+function intro(f,index){
+  let body='';
+  const line=(x,y,x2,y2,active=false)=>`<path d="M${x},${y} L${x2},${y2}" class="svg-line ${active?'active':''}" marker-end="url(#arrow)"/>`;
+  const node=(x,y,w,t,sub,cls='svg-idle')=>`<rect x="${x-w/2}" y="${y-28}" width="${w}" height="58" rx="12" class="svg-node ${cls}"/>${text(x,y-1,t,'svg-value')}${text(x,y+18,sub,'svg-caption')}`;
+  if(index<=1){
+    body=line(105,130,220,65,index===1)+line(105,130,220,195)+line(286,65,410,130,index===1)+line(286,195,410,130)+line(462,130,570,130,index===1);
+    body+=node(70,130,76,'起点','开始选择')+node(250,65,110,'花费 2','历史 A',index===1?'svg-best':'svg-dep')+node(250,195,110,'花费 5',index===1?'可以丢弃':'历史 B')+node(430,130,88,'状态 B',index===1?'只保留 2':'局面相同',index===1?'svg-best':'svg-current')+node(594,130,82,index===1?'答案 5':'终点','再花 3',index===1?'svg-best':'svg-idle');
+  }else if(index===3){
+    body=line(260,70,405,130,true)+line(260,200,405,145,true)+node(185,70,200,'不采当前株','dp[i−1][t]','svg-dep')+node(185,200,200,'采当前株一次','dp[i−1][t−w] + v','svg-dep')+node(480,137,180,'选更大的收益','dp[i][t]','svg-current');
+  }else if(index===5){
+    for(let i=0;i<4;i++)for(let j=0;j<6;j++){const x=150+j*58,y=43+i*48,active=i===2&&j===3,dep=(i===1&&j===3)||(i===2&&j===2)||(i===1&&j===2);body+=`<rect x="${x}" y="${y}" width="48" height="38" rx="6" class="${active?'svg-current':dep?'svg-dep':'svg-idle'}"/>`+text(x+24,y+25,active?'?':i<=1||i===2&&j<3?'已知':'·',dep?'svg-value':'svg-caption');}
+    body+=text(325,20,'LCS：上、左、左上先准备好','svg-label');
+  }else{
+    const maps=index===2?[['采药','i：前几株','t：时间预算'],['回文 / LCS','i：原串前缀','j：反串前缀'],['导弹拦截','i：必须以谁结尾','dp：长度'],['飞扬的小鸟','i：第几列','h：当前高度']]:index===4?[['没有草药','收益 = 0','允许空选择'],['不可达位置','代价 = ∞','不能当作免费到达'],['第一枚导弹','长度 = 1','单独选自己'],['空字符串','LCS = 0','没有可匹配字符']]:index===6?[['采药','dp[M][T]','完整物品与预算'],['回文插入','n − dp[n][n]','完整两串'],['导弹拦截','max(dp[i])','最好结尾可能在中间'],['飞扬的小鸟','min(dp[n][h])','终点任意合法高度']]:[['状态','我要记住什么？','局面'],['转移','最后一步有哪些？','所有合法来源'],['边界与顺序','哪些已知，先算谁？','依赖'],['答案','从哪里取结果？','回到原题']];
+    return `<div class="concept-steps">${Array.from({length:8},(_,i)=>`<span class="concept-step ${i<=index?'done':''}"></span>`).join('')}</div><div class="concept-caption">${index===2?'把“未来需要知道的事”写进状态':index===4?'初始化必须符合状态含义':index===6?'同一套方法，不同的答案位置':'每道题，都沿同一条逻辑走'}</div><div class="map-grid">${maps.map(([a,b,c])=>`<div class="map-card"><strong>${a}</strong>${b}<br><small>${c}</small></div>`).join('')}</div>${callout(index===2?'“只记一个最优值”之前，要先把状态定义完整。':index===4?'先用最小的输入检验边界，再开始递推。':index===6?'如果答案位置说不清，重新检查状态定义。':'点击左侧题目，开始逐步推演。')}`;
+  }
+  return `<div class="concept-steps">${Array.from({length:8},(_,i)=>`<span class="concept-step ${i<=index?'done':''}"></span>`).join('')}</div><div class="concept-caption">${index<=1?'不同的历史 → 相同的未来 → 只留最优':index===3?'分类最后一步，公式自然出现':'从依赖画箭头，循环顺序就清楚了'}</div>${svg(body,680,260)}${callout(f.insight)}`;
+}
+function prefix(f){
+  const n=f.a.length,classes=f.a.map((_,i)=>i===f.r-1&&f.phase!=='done'?'current':i>=f.bL&&i<=f.bR?'best':i>=f.minAt&&i<f.r?'dep':'');
+  const lo=Math.min(...f.p)-1,hi=Math.max(...f.p)+1,xx=i=>38+i*(572/n),yy=v=>154-(v-lo)*122/(hi-lo);
+  let chart=`<line x1="28" y1="${yy(0)}" x2="625" y2="${yy(0)}" stroke="#e0e7d8" stroke-dasharray="4 4"/>`;
+  if(f.r>0)chart+=`<path d="${f.p.slice(0,f.r+1).map((p,i)=>`${i?'L':'M'}${xx(i)},${yy(p)}`).join(' ')}" fill="none" stroke="#96ae88" stroke-width="2.5"/>`;
+  for(let i=0;i<=n;i++){const seen=i<=f.r,cls=i===f.r&&f.r>0?'svg-current':i===f.minAt?'svg-dep':'svg-idle';chart+=`<circle cx="${xx(i)}" cy="${seen?yy(f.p[i]):yy(0)}" r="${seen?8:4}" class="${cls}" opacity="${seen?1:.25}"/>`+text(xx(i),seen?yy(f.p[i])-16:yy(0)-16,seen?f.p[i]:'·','svg-label')+text(xx(i),181,'p['+i+']','svg-caption');}
+  if(f.phase==='minimum'||f.phase==='compare')chart+=`<path d="M${xx(f.minAt)},${yy(f.min)} Q${(xx(f.minAt)+xx(f.r))/2},${Math.max(12,Math.min(yy(f.min),yy(f.p[f.r]))-35)} ${xx(f.r)},${yy(f.p[f.r])}" class="svg-line active"/>`;
+  return stat([['右端点 r',f.r||'准备'],['最小的更早前缀',f.min],['全局最大和',Number.isFinite(f.best)?f.best:'—','amber']])+label('原始序列 · 绿色为目前最优区间','下标从 1 开始')+array(f.a,classes)+`<div class="range-note">${Number.isFinite(f.best)?`目前最优：[${f.bL+1}, ${f.bR+1}]，和 = ${f.best}`:'先放好空前缀 p[0]=0'}</div>`+label('前缀和折线 · 值之差 = 区间之和')+svg(chart,650,200);
+}
+function kadane(f){
+  const classes=f.a.map((_,i)=>i===f.i&&f.phase!=='done'?'current':i>=f.bL&&i<=f.bR?'best':'');
+  return stat([['当前结尾',f.i+1],['以这里结尾的最好和',f.phase==='choice'?'待选择':f.end],['全局最大和',f.best,'amber']])+label('原始序列 · 不能跳过中间元素')+array(f.a,classes)+label('dp：必须以这个位置结尾')+array(f.a.map((_,i)=>f.d[i]),f.a.map((_,i)=>i===f.i?'current':i<f.d.length?'best':''))+((f.fresh!==undefined)?`<div class="compare-cards"><div class="choice-card ${f.fresh>f.extend?'winner':''}">从这里重新开始<strong>${f.fresh}</strong></div><div class="choice-card ${f.extend>=f.fresh?'winner':''}">接上前面最好的一段<strong>${f.extend}</strong></div></div>`:callout('第一项只能选自己。即使是负数，也必须选择一个非空区间。'))+`<div class="range-note">全局最优区间：[${f.bL+1}, ${f.bR+1}] · 和为 ${f.best}</div>`;
+}
+function knapsack(f){
+  const tray=`<div class="item-tray">${f.items.map(([w,v],i)=>`<div class="item-card ${i+1===f.i?'active':''}"><strong>♧ ${i+1}</strong>时间 ${w} · 价值 ${v}</div>`).join('')}</div>`;
+  let table='<table class="dp-table"><thead><tr><th>预算 t</th>'+Array.from({length:f.T+1},(_,j)=>`<th>${j}</th>`).join('')+'</tr></thead><tbody>';
+  if(f.mode==='table'){
+    for(let i=0;i<f.table.length;i++){
+      table+=`<tr><th class="row-head">${i===0?'没有草药':'前 '+i+' 株'}</th>`;
+      for(let j=0;j<=f.T;j++){
+        const pending=f.phase!=='done'&&(i>f.i||i===f.i&&i>0&&(f.j<0||j>f.j)),current=f.phase==='cell'&&i===f.i&&j===f.j,dep=f.phase==='cell'&&i===f.i-1&&(j===f.j||j===f.sourceIndex);
+        table+=`<td class="dp-cell ${current?'current':dep?'dep':pending?'pending':i===f.i&&f.phase==='done'?'best':''}">${pending?'·':f.table[i][j]}</td>`;
+      }table+='</tr>';
+    }
+  }else{
+    for(const [r,values] of [f.old,f.dp].entries()){
+      table+=`<tr><th class="row-head">${r===0?'上一轮副本':'当前数组'}</th>`;
+      for(let j=0;j<=f.T;j++){const current=r===1&&f.phase==='cell'&&j===f.j,dep=f.phase==='cell'&&j===f.sourceIndex&&(f.mode==='forward'?r===1:r===0);table+=`<td class="dp-cell ${current?'current':dep?'dep':r===0?'dim':''}">${values[j]}</td>`;}table+='</tr>';
+    }
+  }
+  table+='</tbody></table>';
+  const dpValue=f.phase==='done'?f.dp[f.T]:f.j>=0?f.dp[f.j]:'—';
+  return stat([['时间上限',f.T],['正在考虑',f.i?'第 '+f.i+' 株':'空选择'],[f.phase==='done'?'最终价值':'当前格的值',dpValue,'amber']])+tray+label(f.mode==='table'?'上一行 → 当前行':f.mode==='reverse'?'更新方向 ← 从大容量到小容量':'错误方向 → 从小容量到大容量',f.T>12?'可横向滚动':'蓝色为读取来源')+`<div class="table-scroll">${table}</div>`+(f.skip!==undefined?`<div class="compare-cards"><div class="choice-card ${f.skip>=f.take?'winner':''}">不采当前株<strong>${f.skip}</strong></div><div class="choice-card ${f.take>f.skip?'winner':''}">${f.sourceIndex<0?'预算不足，不能采':'采当前株'}<strong>${f.sourceIndex<0?'—':f.take}</strong></div></div>`:'')+callout(f.mode==='forward'?(f.reused?'红旗：来源已经含有当前草药，现在又加了一次！':'这是错误示范。建议选择“单株反例”看正序如何重复使用同一株。'):f.mode==='reverse'?'倒序时，dp[t−w] 还没在本轮更新，等价于读取上一行。':'同一个预算比较采与不采，两种选择都来自上一行。',f.mode==='forward'?'warning':'');
+}
+function palindrome(f){
+  const n=f.s.length,finished=['length','reconstruct','done'].includes(f.phase);
+  let table='<table class="dp-table'+(n>7?' large':'')+'"><thead><tr><th>原串 ↓ / 反串 →</th>'+['∅',...f.rev].map((c,j)=>`<th>${e(c)}<small> ${j}</small></th>`).join('')+'</tr></thead><tbody>';
+  for(let i=0;i<=n;i++){
+    table+=`<tr><th class="row-head">${i===0?'∅':e(f.s[i-1])} <small>${i}</small></th>`;
+    for(let j=0;j<=n;j++){
+      const pending=i>0&&j>0&&!finished&&(i>f.i||i===f.i&&j>f.j),current=f.phase==='cell'&&i===f.i&&j===f.j,dep=f.phase==='cell'&&(f.match?i===f.i-1&&j===f.j-1:i===f.i-1&&j===f.j||i===f.i&&j===f.j-1);
+      table+=`<td class="dp-cell ${current?'current':dep?'dep':pending?'pending':finished&&i===n&&j===n?'best':''}">${pending?'·':f.dp[i][j]}</td>`;
+    }table+='</tr>';
+  }table+='</tbody></table>';
+  let str='';
+  if(f.chars){
+    let chars=f.chars;
+    if(f.route){const r=f.route,from=r.l+(r.kind!=='insert-left'?1:0),to=r.r-(r.kind!=='insert-right'?1:0);chars=[...r.left,...(from<=to?[...f.s.slice(from,to+1)].map(c=>({c,pending:true})):[]),...r.right];}
+    str=`<div class="string-row">${chars.map(c=>`<span class="char ${c.inserted?'inserted':''}" ${c.pending?'style="opacity:.4"':''}>${e(c.c)}</span>`).join('')}</div><div class="range-note">绿色：新插入的字符 · 淡色：尚未配对的内部区间</div>`;
+  }else str=`<div class="string-row"><span class="string-tag">原串</span>${[...f.s].map((c,i)=>`<span class="char ${i===f.i-1?'current':''}">${e(c)}</span>`).join('')}</div><div class="string-row"><span class="string-tag">反串</span>${[...f.rev].map((c,j)=>`<span class="char ${j===f.j-1?'current':''}">${e(c)}</span>`).join('')}</div>`;
+  return stat([['字符串长度',n],['最长公共子序列',finished?f.dp[n][n]:'计算中'],['最少插入',finished?n-f.dp[n][n]:'n − L','amber']])+str+label('dp[i][j]：两段前缀的最长公共子序列长度')+`<div class="table-scroll">${table}</div>`+(f.phase==='reconstruct'?callout('数量由 LCS 得到；这里用区间 DP 的最优选择逐步构造一个合法回文。'):'');
+}
+function missiles(f,mode){
+  if(mode==='systems')return stat([['已处理导弹',f.i+1],['已使用系统',f.groups.length,'amber']])+label('到达顺序')+array(f.a,f.a.map((_,i)=>i===f.i?'current':i<f.i?'best':'muted'))+`<div>${f.groups.length?f.groups.map((g,k)=>`<div class="system-row ${k===f.chosen?'active':''}"><span class="system-label">系统 ${k+1}</span>${g.map(h=>`<span class="missile-chip">${h}</span>`).join('')}<span class="system-label">↘</span></div>`).join(''):callout('系统还未启用。第一枚导弹到来后，开启第一套。')}</div>`+callout('每套系统内按原顺序排列，高度只能不变或降低。第二问要覆盖所有导弹。');
+  if(mode==='fastDown'||mode==='fastUp')return stat([['当前导弹',f.i>=0?f.a[f.i]:'准备'],['目前最长长度',f.tails.length,'amber'],['二分复杂度','log n']])+label('输入序列')+array(f.a,f.a.map((_,i)=>i===f.i?'current':i<f.i?'best':'muted'))+label('tails：长度 → 最有潜力的末尾','下标显示子序列长度')+array(f.tails,f.tails.map((_,i)=>i===f.at?'current':i===f.mid?'dep':'best'))+callout('替换末尾只是改善未来机会。tails 各格可能来自不同历史，不能直接连成一条实际路线。');
+  const n=f.a.length,mx=Math.max(...f.a),mn=Math.min(...f.a),xx=i=>42+i*(566/Math.max(1,n-1)),yy=v=>155-(v-mn)*115/Math.max(1,mx-mn);
+  let chart='';
+  for(let i=1;i<f.path.length;i++){const a=f.path[i-1],b=f.path[i];chart+=`<path d="M${xx(a)} ${yy(f.a[a])} L${xx(b)} ${yy(f.a[b])}" stroke="#12695e" stroke-width="2.5" fill="none" opacity=".45"/>`;}
+  if(f.j>=0)chart+=`<path d="M${xx(f.j)} ${yy(f.a[f.j])} Q${(xx(f.j)+xx(f.i))/2} ${Math.min(yy(f.a[f.j]),yy(f.a[f.i]))-30} ${xx(f.i)} ${yy(f.a[f.i])}" stroke="${f.eligible?'#d48c28':'#bc7770'}" stroke-width="3" stroke-dasharray="5 4" fill="none"/>`;
+  for(let i=0;i<n;i++)chart+=`<line x1="${xx(i)}" y1="${yy(f.a[i])+9}" x2="${xx(i)}" y2="174" stroke="#e4eadc"/><circle cx="${xx(i)}" cy="${yy(f.a[i])}" r="9" class="${i===f.i?'svg-current':i===f.j?'svg-dep':f.path.includes(i)?'svg-best':'svg-idle'}"/>`+text(xx(i),yy(f.a[i])-17,f.a[i],'svg-label')+text(xx(i),190,i+1,'svg-caption');
+  return stat([['当前结尾',f.i>=0?f.i+1:'准备'],['高度条件',f.increasing?'严格上升 <':'不上升 ≥'],['目前最长',f.best,'amber']])+label('横向为到达顺序，纵向为导弹高度')+svg(chart,650,210)+label('dp[i]：以第 i 枚为终点的最优长度')+array(f.dp.map((v,i)=>i<=f.i||f.phase==='done'?v:undefined),f.dp.map((_,i)=>i===f.i?'current':i===f.j?'dep':f.phase==='done'&&f.path.includes(i)?'best':''))+`<div class="range-note">${f.phase==='done'?`一条最优${f.increasing?'严格上升证据链':'拦截路线'}：${f.path.map(i=>f.a[i]).join(' → ')}`:f.eligible===false?'当前候选不能连接；继续检查其他更早导弹。':'每个合法前驱都要比较，不只检查紧邻的一枚。'}</div>`;
+}
+function bird(f){
+  const {n,m,pipes,moves}=f.cfg,W=620,H=335,left=35,right=600,top=22,bottom=294,xx=i=>left+(right-left)*i/n,yy=h=>bottom-(bottom-top)*h/m;
+  let world='';
+  for(let h=0;h<=m;h++)world+=`<line x1="${left}" y1="${yy(h)}" x2="${right}" y2="${yy(h)}" stroke="#e0ebe4" stroke-dasharray="3 5"/>`+text(15,yy(h)+3,h,'svg-caption');
+  for(let i=0;i<=n;i++)world+=`<line x1="${xx(i)}" y1="${top}" x2="${xx(i)}" y2="${bottom}" stroke="#e5ece4"/>`+text(xx(i),316,i,'svg-caption');
+  world+=`<rect x="${xx(f.i)-13}" y="${top}" width="26" height="${bottom-top}" fill="#fff0d6" opacity=".65"/>`;
+  for(const [p,l,r] of pipes){const x=xx(p),yb=yy(l),yt=yy(r),seen=p<=f.i;world+=`<rect x="${x-10}" y="${Math.max(top,yb)}" width="20" height="${Math.max(0,bottom-Math.max(top,yb))}" rx="3" fill="${seen?'#a2b986':'#c1d0aa'}"/><rect x="${x-10}" y="${top}" width="20" height="${Math.max(0,yt-top)}" rx="3" fill="${seen?'#a2b986':'#c1d0aa'}"/><line x1="${x-13}" x2="${x+13}" y1="${yb}" y2="${yb}" stroke="#6d915b" stroke-width="4"/>${r<=m?`<line x1="${x-13}" x2="${x+13}" y1="${yt}" y2="${yt}" stroke="#6d915b" stroke-width="4"/>`:''}`;}
+  for(let i=0;i<f.rows.length;i++)if(i<f.i)for(let h=1;h<=m;h++)if(Number.isFinite(f.rows[i][h]))world+=`<circle cx="${xx(i)}" cy="${yy(h)}" r="3" fill="#acc5a6" opacity=".5"/>`;
+  for(let h=1;h<=m;h++)if(Number.isFinite(f.cost[h]))world+=`<circle cx="${xx(f.i)}" cy="${yy(h)}" r="9" fill="${f.phase==='fall'?'#edf4fb':'#dcefe1'}" stroke="${f.phase==='fall'?'#6b91b8':'#39876c'}" stroke-width="1.5"/>`+text(xx(f.i),yy(h)+3,f.cost[h],'svg-caption');
+  if(f.fromHeight!==undefined)world+=`<path d="M${xx(f.i)+17} ${yy(f.fromHeight)} L${xx(f.i)+17} ${yy(f.toHeight)}" class="svg-line active" marker-end="url(#arrow)"/>`;
+  if(f.path){world+=`<path d="${f.path.map((p,k)=>`${k?'L':'M'}${xx(p.i)} ${yy(p.h)}`).join(' ')}" class="path-draw" fill="none" stroke="#d48c28" stroke-width="3"/>`;const p=f.path[f.path.length-1];world+=`<g id="bird-sprite" class="bird-sprite" data-x="${xx(p.i)}" data-y="${yy(p.h)}" transform="translate(${xx(p.i)},${yy(p.h)})"><ellipse rx="13" ry="10" fill="#e5b750" stroke="#b9842e" stroke-width="1.4"/><path class="bird-wing" d="M-3,-1 Q-14,-15 -12,5 Q-5,10 0,3" fill="#f5d77f" stroke="#c8953d"/><circle cx="5" cy="-4" r="3.6" fill="white"/><circle cx="6" cy="-4" r="1.7" fill="#294637"/><path d="M12,-2 L20,2 L12,4" fill="#cd7c35"/></g>`;}
+  if(f.phase==='failed')world+=text(320,135,'无可达状态 · 飞行结束','svg-value','style="fill:#b4514b"');
+  const heights=Array.from({length:m},(_,k)=>m-k).map(h=>`<div class="height-cost ${!Number.isFinite(f.cost[h])?'unreachable':h===f.toHeight?'current':'new'}"><span>h=${h}</span><strong>${val(f.cost[h])}</strong></div>`).join('');
+  return stat([['当前列',`${f.i} / ${n}`],['已通过管道',f.passed],['本列最少点击',Number.isFinite(Math.min(...f.cost.slice(1)))?Math.min(...f.cost.slice(1)):'不可达',f.phase==='failed'?'red':'amber']])+label(f.i?`本段：每次点击 +${moves[f.i-1][0]} · 不点下降 ${moves[f.i-1][1]}`:'任意高度起飞 · 不可达为 ∞','圆点数字 = 累计最少点击')+`<div class="bird-layout"><div class="bird-world">${svg(world,W,H).replace('visual-svg','visual-svg bird-svg')}</div><div><div class="visual-label">高度 / 代价</div><div class="height-costs">${heights}</div></div></div>`+(f.path?`<div class="bird-route-note">每段点击次数：${f.path.slice(1).map(p=>p.clicks).join(' → ')}${f.phase==='done'?' · 合计 '+f.path.slice(1).reduce((s,p)=>s+p.clicks,0):''}</div>`:callout(f.phase==='failed'?'失败时输出已通过管道数，不是走到的列数。':'地图显示所有可能状态；DP 完成后，再沿一条最优路线飞行。',f.phase==='failed'?'danger':''));
+}
+window.Lesson3Views={intro,prefix,kadane,knapsack,palindrome,missiles,bird,escape:e};
+})();
+
+</script>
+  <script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),C=window.Lesson3Core,D=window.Lesson3Content,V=window.Lesson3Views,e=V.escape;
+const ids=Object.keys(D);
+const presetData={
+ intro:[['overview','共同思路',null]],
+ prefix:[['source','原题样例',[2,-4,3,-1,2,-4,3]],['negative','全负数边界',[-5,-2,-8]],['restart','丢掉负的历史',[4,-7,2,3,-1,4]],['single','只有一个数',[-3]]],
+ knapsack:[['teaching','教学例 · T=7',{T:7,items:[[2,3],[3,4],[4,5]]}],['trap','单株反例 · T=4',{T:4,items:[[2,3]]}],['source','原题样例 · T=70',{T:70,items:[[71,100],[69,1],[1,2]]}]],
+ palindrome:[['source','原题 Ab3bd','Ab3bd'],['skip','子序列不必连续','AxxByyA'],['pal','本来就是回文','level'],['case','注意大小写','Aa']],
+ missiles:[['source','原题样例',[389,207,155,300,299,170,158,65]],['equal','等高也能拦截',[5,5,5]],['up','全都严格上升',[1,2,3,4,5]],['mixed','小数字教学例',[8,4,6,3,5,2]]],
+ bird:[['teaching','教学小地图',C.birdExamples.teaching],['success','原题样例 1 · 成功',C.birdExamples.success],['failure','原题样例 2 · 失败',C.birdExamples.failure],['cap','触顶演示',C.birdExamples.cap]]
+};
+let chapter='intro',method='overview',data=null,trace=null,index=0,timer=null,presetKey='overview';
+const remembered={};
+function stop(){if(timer)clearTimeout(timer);timer=null;$('play').textContent='▶ 播放';$('play').setAttribute('aria-pressed','false');}
+function schedule(){timer=setTimeout(()=>{if(index<trace.frames.length-1){index++;render();schedule();}else stop();},Number($('speed').value));}
+function play(){if(timer){stop();return;}if(index===trace.frames.length-1){index=0;render();}$('play').textContent='Ⅱ 暂停';$('play').setAttribute('aria-pressed','true');schedule();}
+function goto(i){stop();index=Math.max(0,Math.min(trace.frames.length-1,i));render();}
+function build(){
+  stop();index=0;
+  if(chapter==='intro')trace={frames:window.Lesson3IntroFrames};
+  if(chapter==='prefix')trace=method==='prefix'?C.prefix(data):C.kadane(data);
+  if(chapter==='knapsack')trace=C.knapsack(data.items,data.T,method);
+  if(chapter==='palindrome')trace=C.lcs(data);
+  if(chapter==='missiles')trace=method==='systems'?C.systems(data):method==='fastDown'||method==='fastUp'?C.tailsTrace(data,method==='fastUp'):C.subsequence(data,method==='lis');
+  if(chapter==='bird')trace=C.bird(data);
+  $('seek').max=trace.frames.length-1;
+  $('input-error').hidden=true;
+  render();
+}
+function switchChapter(id){
+  if(!D[id])id='intro';
+  remembered[chapter]={data,presetKey,method};chapter=id;
+  const saved=remembered[id];method=saved?.method||D[id].methods[0][0];data=saved?.data||presetData[id][0][2];presetKey=saved?.presetKey||presetData[id][0][0];
+  $('chapters').innerHTML=ids.map(k=>`<a class="nav-item ${k===chapter?'active':''}" href="#${k}" ${k===chapter?'aria-current="page"':''}><span class="nav-number">${D[k].num}</span><span>${D[k].short}<small>${k==='intro'?'先理解 · 再推演':k==='prefix'?'两种思路，一个答案':k==='knapsack'?'采或不采 · 更新顺序':k==='palindrome'?'匹配字符 · 构造回文':k==='missiles'?'两问对照 · 二分优化':'分层转移 · 最优飞行'}</small></span></a>`).join('');
+  const d=D[chapter];$('eyebrow').textContent=`CHAPTER ${d.num} / ${d.en}`;$('title').textContent=d.title;$('subtitle').textContent=d.subtitle;$('problem').innerHTML=d.problem;
+  $('takeaways').innerHTML=d.takeaways.map(([t,p],i)=>`<article class="takeaway"><div class="take-number">0${i+1}</div><h3>${e(t)}</h3><p>${e(p)}</p></article>`).join('');
+  $('pitfalls').innerHTML='<ul>'+d.pitfalls.map(p=>`<li>${e(p)}</li>`).join('')+'</ul>';
+  $('quiz').innerHTML=`<div class="quiz"><p>${e(d.quiz.q)}</p><div class="quiz-options">${d.quiz.options.map((o,i)=>`<button data-answer="${i}">${e(o)}</button>`).join('')}</div><div class="quiz-feedback" role="status"></div></div>`;
+  $('quiz').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{const good=Number(btn.dataset.answer)===d.quiz.answer;btn.className=good?'correct':'incorrect';$('quiz').querySelector('.quiz-feedback').textContent=good?'答对了。'+d.quiz.why:'再想一下。'+d.quiz.why;}));
+  $('preset').innerHTML=presetData[chapter].map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+  if(presetKey==='custom')$('preset').add(new Option('自定义输入','custom'));
+  $('preset').value=presetKey;
+  $('preset').disabled=chapter==='intro';
+  const editable=['prefix','palindrome','missiles'].includes(chapter);$('custom-input').hidden=!editable;$('apply-input').hidden=!editable;
+  if(editable){$('custom-input').value=Array.isArray(data)?data.join(' '):data;$('custom-input').placeholder=chapter==='palindrome'?'1–10 个字母或数字':'最多 12 个整数';$('custom-input').title=chapter==='palindrome'?'1–10 个英文字母或数字，区分大小写':'1–12 个整数，空格或逗号分隔';}
+  $('classroom-chapter').innerHTML=ids.map(k=>`<option value="${k}">${D[k].num} · ${D[k].short}</option>`).join('');$('classroom-chapter').value=chapter;
+  updateMethod();build();window.scrollTo({top:0});
+}
+function updateMethod(){
+  const d=D[chapter];$('method-tabs').innerHTML=d.methods.map(([k,t],i)=>`<button role="tab" aria-selected="${k===method}" class="method-tab ${k===method?'active':''}" data-method="${k}"><span class="tab-index">${String(i+1).padStart(2,'0')}</span>${t}</button>`).join('');
+  $('method-tabs').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{method=btn.dataset.method;if(chapter==='knapsack'&&method==='forward'){presetKey='trap';data=presetData.knapsack[1][2];$('preset').value='trap';}updateMethod();build();}));
+  $('state-definition').innerHTML=d.states?.[method]||d.state;
+  $('complexity').textContent=d.complexity;
+  $('code-language').textContent=chapter==='intro'?'思维伪代码':'C++17 核心函数';
+  $('code').textContent=d.codes?.[method]||d.code;
+}
+function render(){
+  const f=trace.frames[index];
+  $('step-kicker').textContent=`STEP ${String(index+1).padStart(2,'0')} / ${String(trace.frames.length).padStart(2,'0')}`;
+  $('step-title').textContent=f.title;$('step-description').textContent=f.desc;$('step-formula').textContent=f.formula;
+  $('step-insight').textContent=f.insight||({prefix:'固定一个右端点，把选择左边界的问题压缩成一个最小值。',knapsack:method==='forward'?'这是故意展示的错误更新方向。比较倒序结果来理解原因。':'本题每株最多采一次，读取来源必须属于上一轮。',palindrome:'可以跳过字符，但相对顺序不变；大写与小写不同。',missiles:method==='lnis'||method==='fastDown'?'不上升允许相等；严格上升不允许相等。':'系统数的证明：严格上升链给下界，不上升链分层给上界。',bird:'圆点里的数是最少点击数，不是小鸟数量。'})[chapter]||'';
+  const oldBird=$('bird-sprite');const lastPosition=oldBird?{x:oldBird.dataset.x,y:oldBird.dataset.y}:null;
+  const scroll=$('stage').querySelector('.table-scroll'),scrollLeft=scroll?.scrollLeft||0,scrollTop=scroll?.scrollTop||0;
+  $('stage').innerHTML=chapter==='intro'?V.intro(f,index):chapter==='prefix'?V[method](f):chapter==='knapsack'?V.knapsack(f):chapter==='palindrome'?V.palindrome(f):chapter==='missiles'?V.missiles(f,method):V.bird(f);
+  const newScroll=$('stage').querySelector('.table-scroll');if(newScroll){newScroll.scrollLeft=scrollLeft;newScroll.scrollTop=scrollTop;const cell=newScroll.querySelector('.dp-cell.current');if(cell){const box=cell.getBoundingClientRect(),viewport=newScroll.getBoundingClientRect();if(box.right>viewport.right-8)newScroll.scrollLeft+=box.right-viewport.right+20;if(box.left<viewport.left+65)newScroll.scrollLeft-=viewport.left+65-box.left;if(box.bottom>viewport.bottom-8)newScroll.scrollTop+=box.bottom-viewport.bottom+15;}}
+  if(newScroll){newScroll.addEventListener('scroll',()=>{$('stage').querySelector('.dependency-overlay')?.remove();},{once:true});requestAnimationFrame(drawDependencies);}
+  const bird=$('bird-sprite');if(bird&&lastPosition){const x=bird.dataset.x,y=bird.dataset.y;bird.style.transition='none';bird.style.transform=`translate(${lastPosition.x}px,${lastPosition.y}px)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(bird.isConnected){bird.style.transition='transform .65s cubic-bezier(.2,.7,.2,1)';bird.style.transform=`translate(${x}px,${y}px)`;}}));}
+  $('seek').value=index;$('seek').setAttribute('aria-valuetext',`${index+1} / ${trace.frames.length}：${f.title}`);$('step-count').textContent=`${index+1} / ${trace.frames.length}`;
+  $('prev').disabled=index===0;$('reset').disabled=index===0;$('next').disabled=index===trace.frames.length-1;$('finish').disabled=index===trace.frames.length-1;
+  document.title=`${D[chapter].short} · 习题课3动画讲解`;
+}
+function drawDependencies(){
+  const stage=$('stage'),current=stage.querySelector('.dp-cell.current'),deps=[...stage.querySelectorAll('.dp-cell.dep')];
+  stage.querySelector('.dependency-overlay')?.remove();if(!current||!deps.length)return;
+  const origin=stage.getBoundingClientRect(),end=current.getBoundingClientRect(),scroll=current.closest('.table-scroll').getBoundingClientRect();
+  let paths='';deps.forEach((dep,i)=>{const box=dep.getBoundingClientRect();if(box.left<scroll.left||box.right>scroll.right||box.top<scroll.top||box.bottom>scroll.bottom)return;
+    const sx=box.x+box.width/2-origin.x,sy=box.y+box.height/2-origin.y,ex=end.x+end.width/2-origin.x,ey=end.y+end.height/2-origin.y,dx=ex-sx,dy=ey-sy,len=Math.hypot(dx,dy)||1;
+    const x1=sx+dx/len*13,y1=sy+dy/len*13,x2=ex-dx/len*13,y2=ey-dy/len*13;
+    const d=`M ${x1} ${y1} Q ${(x1+x2)/2-12} ${(y1+y2)/2-16} ${x2} ${y2}`;
+    paths+=`<path d="${d}" stroke="#587fa7" stroke-width="1.7" fill="none" opacity=".8" marker-end="url(#dep-arrow)"/><circle r="3" fill="#d48c28"><animateMotion dur=".8s" repeatCount="1" path="${d}" fill="freeze"/></circle>`;
+  });
+  if(paths)stage.insertAdjacentHTML('beforeend',`<svg class="dependency-overlay" aria-hidden="true" viewBox="0 0 ${origin.width} ${origin.height}"><defs><marker id="dep-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#587fa7"/></marker></defs>${paths}</svg>`);
+}
+function applyInput(){
+  try{
+    const raw=$('custom-input').value.trim();
+    if(chapter==='palindrome'){if(!/^[a-zA-Z0-9]{1,10}$/.test(raw))throw Error('请输入 1–10 个英文字母或数字；区分大小写。');data=raw;}
+    else{const parts=raw.split(/[\s,，]+/);if(!raw||parts.length>12||parts.some(s=>!/^[-+]?\d+$/.test(s)))throw Error('请输入 1–12 个整数，用空格或逗号分隔。');const values=parts.map(Number);if(values.some(x=>Math.abs(x)>10000)||(chapter==='missiles'&&values.some(x=>x<=0)))throw Error(chapter==='missiles'?'导弹高度须为 1–10000 的整数。':'每个数须在 −10000 到 10000 之间。');data=values;}
+    presetKey='custom';if(!$('preset').querySelector('[value="custom"]'))$('preset').add(new Option('自定义输入','custom'));$('preset').value='custom';build();
+  }catch(err){stop();$('input-error').hidden=false;$('input-error').textContent=err.message;}
+}
+$('preset').addEventListener('change',()=>{const entry=presetData[chapter].find(x=>x[0]===$('preset').value);if(!entry)return;[presetKey,,data]=entry;if(!$('custom-input').hidden)$('custom-input').value=Array.isArray(data)?data.join(' '):data;build();});
+$('apply-input').addEventListener('click',applyInput);$('custom-input').addEventListener('keydown',ev=>{if(ev.key==='Enter')applyInput();});
+$('reset').addEventListener('click',()=>goto(0));$('prev').addEventListener('click',()=>goto(index-1));$('next').addEventListener('click',()=>goto(index+1));$('finish').addEventListener('click',()=>goto(trace.frames.length-1));$('play').addEventListener('click',play);$('seek').addEventListener('input',()=>goto(Number($('seek').value)));
+$('speed').addEventListener('change',()=>{if(timer){clearTimeout(timer);schedule();}});
+$('focus-btn').addEventListener('click',()=>{const focus=document.body.classList.toggle('focus-mode');$('focus-btn').textContent=focus?'退出课堂模式 ↙':'课堂模式 ↗';window.scrollTo({top:0});requestAnimationFrame(drawDependencies);});
+$('classroom-chapter').addEventListener('change',()=>{location.hash=$('classroom-chapter').value;});
+window.addEventListener('resize',()=>requestAnimationFrame(drawDependencies));
+document.addEventListener('keydown',ev=>{if(/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)||ev.ctrlKey||ev.altKey||ev.metaKey)return;if(ev.code==='Space'&&!/BUTTON|SUMMARY/.test(ev.target.tagName)){ev.preventDefault();play();}if(ev.key==='ArrowRight'){ev.preventDefault();goto(index+1);}if(ev.key==='ArrowLeft'){ev.preventDefault();goto(index-1);}if(ev.key==='Escape'&&document.body.classList.contains('focus-mode'))$('focus-btn').click();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+window.addEventListener('hashchange',()=>switchChapter(location.hash.slice(1)));
+window.Lesson3App={get state(){return {chapter,method,index,total:trace.frames.length,frame:trace.frames[index],result:trace.result};},goto,switchChapter};
+switchChapter(location.hash.slice(1)||'intro');
+})();
+
+</script>
+</body>
+</html>
